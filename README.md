@@ -1,6 +1,6 @@
 # PHANTOM // 怪盗日志
 
-个人技术博客。纯静态，跑在 GitHub Pages 上，红黑白三色的《Persona 5 Royal》风格——斜切色块、撕纸边、页面转场擦除。
+个人技术博客。
 
 - **线上地址**：https://phantom726.github.io/
 - **仓库**：https://github.com/phantom726/phantom726.github.io
