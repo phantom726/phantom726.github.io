@@ -5,8 +5,21 @@
   <link>https://phantom726.github.io/</link>
   <description>CTF / 渗透测试 / 靶场搭建 / 逆向 技术笔记</description>
   <language>zh-CN</language>
-  <lastBuildDate>Wed, 23 Sep 2026 00:34:28 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Sep 2026 13:40:12 GMT</lastBuildDate>
   <atom:link href="https://phantom726.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>等保 2.0 到底在要求什么</title>
+      <link>https://phantom726.github.io/posts/2026-09-27-mlps-2.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-09-27-mlps-2.html</guid>
+      <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
+      <category>等保合规</category>
+      <category>等保</category>
+      <category>等级保护</category>
+      <category>合规</category>
+      <category>网络安全法</category>
+      <description>我原以为等保就是一张安全设备清单，买齐了就算过。把 GB/T 22239-2019 和几条法条认真读了一遍才发现，它更像一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
     <item>
       <title>斜切、撕纸边、原生转场：几个能复用的 CSS 效果</title>
       <link>https://phantom726.github.io/posts/2026-09-22-p5r-design-notes.html</link>

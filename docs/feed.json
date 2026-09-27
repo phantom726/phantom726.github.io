@@ -13,6 +13,23 @@
   ],
   "items": [
     {
+      "id": "https://phantom726.github.io/posts/2026-09-27-mlps-2.html",
+      "url": "https://phantom726.github.io/posts/2026-09-27-mlps-2.html",
+      "title": "等保 2.0 到底在要求什么",
+      "summary": "我原以为等保就是一张安全设备清单，买齐了就算过。把 GB/T 22239-2019 和几条法条认真读了一遍才发现，它更像一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。",
+      "content_html": "",
+      "date_published": "2026-09-27T00:00:00+08:00",
+      "date_modified": "2026-09-27T00:00:00+08:00",
+      "tags": [
+        "等保合规",
+        "等保",
+        "等级保护",
+        "合规",
+        "网络安全法"
+      ],
+      "language": "zh-CN"
+    },
+    {
       "id": "https://phantom726.github.io/posts/2026-09-22-p5r-design-notes.html",
       "url": "https://phantom726.github.io/posts/2026-09-22-p5r-design-notes.html",
       "title": "斜切、撕纸边、原生转场：几个能复用的 CSS 效果",
