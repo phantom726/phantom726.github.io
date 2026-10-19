@@ -13,6 +13,23 @@
   ],
   "items": [
     {
+      "id": "https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html",
+      "url": "https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html",
+      "title": "抓一次 QQ 的包：TCP、TLS，还有没加密的文件",
+      "summary": "课程作业让抓 QQ 的流量回答三个问题：走 TCP 还是 UDP、内容是明文还是加密、传的文件能不能还原。三个答案其实指向同一件事：QQ 把什么交给了 TLS，又把什么留在了外面。",
+      "content_html": "",
+      "date_published": "2026-10-19T00:00:00+08:00",
+      "date_modified": "2026-10-19T00:00:00+08:00",
+      "tags": [
+        "网络协议",
+        "Wireshark",
+        "QQ",
+        "TLS",
+        "流量分析"
+      ],
+      "language": "zh-CN"
+    },
+    {
       "id": "https://phantom726.github.io/posts/2026-09-27-mlps-2.html",
       "url": "https://phantom726.github.io/posts/2026-09-27-mlps-2.html",
       "title": "等保 2.0 到底在要求什么",

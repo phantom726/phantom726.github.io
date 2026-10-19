@@ -5,8 +5,21 @@
   <link>https://phantom726.github.io/</link>
   <description>CTF / 渗透测试 / 靶场搭建 / 逆向 技术笔记</description>
   <language>zh-CN</language>
-  <lastBuildDate>Sun, 27 Sep 2026 13:40:12 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 19 Oct 2026 15:13:24 GMT</lastBuildDate>
   <atom:link href="https://phantom726.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>抓一次 QQ 的包：TCP、TLS，还有没加密的文件</title>
+      <link>https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+      <category>网络协议</category>
+      <category>Wireshark</category>
+      <category>QQ</category>
+      <category>TLS</category>
+      <category>流量分析</category>
+      <description>课程作业让抓 QQ 的流量回答三个问题：走 TCP 还是 UDP、内容是明文还是加密、传的文件能不能还原。三个答案其实指向同一件事：QQ 把什么交给了 TLS，又把什么留在了外面。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
     <item>
       <title>等保 2.0 到底在要求什么</title>
       <link>https://phantom726.github.io/posts/2026-09-27-mlps-2.html</link>
