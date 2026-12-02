@@ -13,6 +13,23 @@
   ],
   "items": [
     {
+      "id": "https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html",
+      "url": "https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html",
+      "title": "课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍",
+      "summary": "课本第 7 章 7.4 讲的是「使用 Metasploit 对应用程序的攻击」。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。",
+      "content_html": "",
+      "date_published": "2026-12-01T00:00:00+08:00",
+      "date_modified": "2026-12-01T00:00:00+08:00",
+      "tags": [
+        "渗透测试",
+        "Metasploit",
+        "MySQL",
+        "弱口令",
+        "Metasploitable2"
+      ],
+      "language": "zh-CN"
+    },
+    {
       "id": "https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html",
       "url": "https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html",
       "title": "笑脸漏洞：vsftpd 2.3.4 里那个真的后门",

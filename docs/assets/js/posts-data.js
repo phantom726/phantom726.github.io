@@ -1,6 +1,24 @@
 /* 由 tools/blog.js 自动生成，请勿手改。新增文章后重新运行构建即可。 */
 window.__POSTS__ = [
   {
+    "slug": "2026-12-01-kali-74-mysql-attack",
+    "title": "课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍",
+    "date": "2026-12-01",
+    "updated": "",
+    "category": "渗透测试",
+    "tags": [
+      "Metasploit",
+      "MySQL",
+      "弱口令",
+      "Metasploitable2"
+    ],
+    "excerpt": "课本第 7 章 7.4 讲的是「使用 Metasploit 对应用程序的攻击」。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。",
+    "words": 799,
+    "reading": 2,
+    "url": "posts/2026-12-01-kali-74-mysql-attack.html",
+    "search": "课本第 7 章是「渗透攻击」，7.4 那一节的标题是「使用 Metasploit 对应用程序的攻击」——对应的是数据库、Web 这类应用层服务，不是打操作系统。 我手头没有 Kali，msf 也没装，所以没照着敲 `msfconsole`。但这一节要讲的东西和工具无关：服务暴露在公网、账号是空的、权限给到了顶。下面用 Metasploitable2 上的 MySQL 把这条路径完整走一遍。 ## 一、先看靶机 Metasploitable2，`192.168.110.129`，MySQL 5.0.51 默认对全网监听 3306，root 账号空口令。这三件事凑在一起，就是课本那节的标准靶子。 连上去第一件事是读握手包，服务端会主动报版本： ```python import socket s = socket.socket(); s.settimeout(4) s.connect(('192.168.110.129', 3306)) print(s.recv(64)[4:24]) ``` ``` b'5.0.51a-3ubuntu' ``` 版本号直接写在握手包里，和 FTP 的 banner 一个道理。 ## 二、课本那条路线 书里用的是 Metasploit 的两个模块，一个验账号，一个拖哈希： ```bash msfconsole use auxiliary/scanner/mysql/mysql_login set RHOSTS 192.168.110.129 set USERNAME root set BLANK_PASSWORDS true run use auxiliary/scanner/mysql/mysql_hashdump set RHOSTS 192.168.110.129 set USERNAME root set PASSWORD \"\" run ``` `mysql_login` 只做一件事：拿字典一个个试。`BLANK_PASSWORDS true` 表示先试空口令——很多靶场和真实的老系统都卡在这一步就进去了。`mysql_hashdump"
+  },
+  {
     "slug": "2026-11-29-vsftpd-smiley",
     "title": "笑脸漏洞：vsftpd 2.3.4 里那个真的后门",
     "date": "2026-11-29",

@@ -5,8 +5,21 @@
   <link>https://phantom726.github.io/</link>
   <description>CTF / 渗透测试 / 靶场搭建 / 逆向 技术笔记</description>
   <language>zh-CN</language>
-  <lastBuildDate>Wed, 02 Dec 2026 10:27:02 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 13:45:36 GMT</lastBuildDate>
   <atom:link href="https://phantom726.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍</title>
+      <link>https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>渗透测试</category>
+      <category>Metasploit</category>
+      <category>MySQL</category>
+      <category>弱口令</category>
+      <category>Metasploitable2</category>
+      <description>课本第 7 章 7.4 讲的是「使用 Metasploit 对应用程序的攻击」。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
     <item>
       <title>笑脸漏洞：vsftpd 2.3.4 里那个真的后门</title>
       <link>https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</link>
