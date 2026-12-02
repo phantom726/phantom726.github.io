@@ -5,19 +5,85 @@
   <link>https://phantom726.github.io/</link>
   <description>CTF / 渗透测试 / 靶场搭建 / 逆向 技术笔记</description>
   <language>zh-CN</language>
-  <lastBuildDate>Mon, 19 Oct 2026 15:13:24 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 10:27:02 GMT</lastBuildDate>
   <atom:link href="https://phantom726.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>笑脸漏洞：vsftpd 2.3.4 里那个真的后门</title>
+      <link>https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <category>渗透测试</category>
+      <category>vsftpd</category>
+      <category>后门</category>
+      <category>CVE-2011-2523</category>
+      <category>Metasploitable2</category>
+      <description>用户名里带一个笑脸就能拿到 root，听起来像段子，但这是 2011 年真实发生过的事。Metasploitable2 里正好留着这个版本，我把检测脚本和拿 shell 的过程都跑了一遍。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+    <item>
+      <title>ZoomEye 和子域名收集：先有一张资产地图，再谈打哪</title>
+      <link>https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <category>渗透测试</category>
+      <category>ZoomEye</category>
+      <category>信息收集</category>
+      <category>子域名</category>
+      <category>空间测绘</category>
+      <description>空间测绘工具的价值不是「找到漏洞」，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress 站点，再用一条 API 把学校的子域名捞了一遍，最后看这些数据能推出什么。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+    <item>
+      <title>curl 常用姿势：我平时真会敲的那几条</title>
+      <link>https://phantom726.github.io/posts/2026-11-27-curl-basics.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-27-curl-basics.html</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <category>渗透测试</category>
+      <category>curl</category>
+      <category>HTTP</category>
+      <category>命令行</category>
+      <description>curl 参数有几百个，实际用到的没几个。这篇只留我平时真的会敲的那几条，每条都有跑出来的结果，方便下次直接抄。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+    <item>
+      <title>一句话木马和蚁剑：拿到上传点之后怎么把权限稳住</title>
+      <link>https://phantom726.github.io/posts/2026-11-26-webshell-antsword.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-26-webshell-antsword.html</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <category>渗透测试</category>
+      <category>一句话木马</category>
+      <category>蚁剑</category>
+      <category>文件上传</category>
+      <category>后渗透</category>
+      <description>文件上传能打通只是第一步，真正好用的是把上传点换成一句话木马，再用蚁剑接上去。这篇记一遍完整流程，顺便说清楚它为什么能工作、以及防守方该堵哪里。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
+    <item>
+      <title>皮卡丘靶场：十二个漏洞的成因、复现和改法</title>
+      <link>https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html</link>
+      <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <category>渗透测试</category>
+      <category>皮卡丘</category>
+      <category>Web安全</category>
+      <category>SQL注入</category>
+      <category>XSS</category>
+      <category>文件上传</category>
+      <description>皮卡丘把常见的 Web 漏洞各做了一个页面，每个页面都留着可以照抄的坏代码。练完一轮我的感受是：漏洞几乎都出在同一件事上——把用户输入当成了代码或者 SQL 的一部分。</description>
+      <content:encoded><![CDATA[]]></content:encoded>
+    </item>
     <item>
       <title>抓一次 QQ 的包：TCP、TLS，还有没加密的文件</title>
       <link>https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html</guid>
       <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-11-30T00:00:00.000Z</atom:updated>
       <category>网络协议</category>
       <category>Wireshark</category>
       <category>QQ</category>
       <category>TLS</category>
       <category>流量分析</category>
-      <description>课程作业让抓 QQ 的流量回答三个问题：走 TCP 还是 UDP、内容是明文还是加密、传的文件能不能还原。三个答案其实指向同一件事：QQ 把什么交给了 TLS，又把什么留在了外面。</description>
+      <description>抓 QQ 的流量回答三个问题：走 TCP 还是 UDP、内容是明文还是加密、传的文件能不能还原。答完发现三个问题其实是同一个问题。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -25,12 +91,13 @@
       <link>https://phantom726.github.io/posts/2026-09-27-mlps-2.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-09-27-mlps-2.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-11-30T00:00:00.000Z</atom:updated>
       <category>等保合规</category>
       <category>等保</category>
       <category>等级保护</category>
       <category>合规</category>
       <category>网络安全法</category>
-      <description>我原以为等保就是一张安全设备清单，买齐了就算过。把 GB/T 22239-2019 和几条法条认真读了一遍才发现，它更像一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。</description>
+      <description>等保不是一张设备清单，是一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。这篇把定级、标准、架构、落地这条线捋直。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>

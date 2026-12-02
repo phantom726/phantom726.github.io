@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../" data-theme="dark" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZoomEye 和子域名收集：先有一张资产地图，再谈打哪 | PHANTOM 怪盗日志</title>
+<meta name="description" content="空间测绘工具的价值不是「找到漏洞」，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress 站点，再用一条 API 把学校的子域名捞了一遍，最后看这些数据能推出什么。">
+<meta name="author" content="Phantom">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PHANTOM 怪盗日志">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="ZoomEye 和子域名收集：先有一张资产地图，再谈打哪 | PHANTOM 怪盗日志">
+<meta property="og:description" content="空间测绘工具的价值不是「找到漏洞」，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress 站点，再用一条 API 把学校的子域名捞了一遍，最后看这些数据能推出什么。">
+<meta property="og:url" content="https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html">
+<meta property="og:image" content="https://phantom726.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PHANTOM 怪盗日志">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZoomEye 和子域名收集：先有一张资产地图，再谈打哪 | PHANTOM 怪盗日志">
+<meta name="twitter:description" content="空间测绘工具的价值不是「找到漏洞」，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress 站点，再用一条 API 把学校的子域名捞了一遍，最后看这些数据能推出什么。">
+<meta name="twitter:image" content="https://phantom726.github.io/assets/img/og.png">
+<meta property="article:published_time" content="2026-11-28T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-11-28T00:00:00+08:00">
+<meta property="article:section" content="渗透测试">
+<meta property="article:tag" content="ZoomEye">
+<meta property="article:tag" content="信息收集">
+<meta property="article:tag" content="子域名">
+<meta property="article:tag" content="空间测绘">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="PHANTOM 怪盗日志" href="../feed.xml">
+<link rel="alternate" type="application/feed+json" title="PHANTOM 怪盗日志" href="../feed.json">
+<link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/p5r.css">
+<script>
+/* 首屏状态：在样式生效前定好主题/字号/动效，避免闪一下。
+   注意：预渲染（Speculation Rules）时 storage 可能不可用，全部包在 try 里。 */
+(function(){var h=document.documentElement;try{
+  if(document.prerendering)h.classList.add('skip-loader');
+  if(sessionStorage.getItem('p5-loaded'))h.classList.add('skip-loader');
+  if(sessionStorage.getItem('p5-wipe')==='out')h.classList.add('wipe-on');
+  var t=localStorage.getItem('p5-theme')||'auto';
+  var light=window.matchMedia('(prefers-color-scheme: light)').matches;
+  h.setAttribute('data-theme', t==='auto' ? (light?'paper':'dark') : t);
+  h.setAttribute('data-theme-mode', t);
+  var fs=localStorage.getItem('p5-fs'); if(fs)h.style.setProperty('--fs-scale', fs);
+  if(localStorage.getItem('p5-motion')==='0')h.setAttribute('data-motion','off');
+}catch(e){}})();
+</script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/*\\?*" } },
+          { "not": { "selector_matches": "a[target=_blank]" } },
+          { "not": { "selector_matches": "[rel~=nofollow]" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html#post",
+      "headline": "ZoomEye 和子域名收集：先有一张资产地图，再谈打哪",
+      "name": "ZoomEye 和子域名收集：先有一张资产地图，再谈打哪",
+      "description": "空间测绘工具的价值不是「找到漏洞」，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress 站点，再用一条 API 把学校的子域名捞了一遍，最后看这些数据能推出什么。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "url": "https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Phantom",
+        "url": "https://phantom726.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Phantom"
+      },
+      "articleSection": "渗透测试",
+      "keywords": "ZoomEye, 信息收集, 子域名, 空间测绘",
+      "wordCount": 1019,
+      "timeRequired": "PT3M",
+      "image": "https://phantom726.github.io/assets/img/og.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://phantom726.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "学习日志",
+          "item": "https://phantom726.github.io/archive.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ZoomEye 和子域名收集：先有一张资产地图，再谈打哪",
+          "item": "https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="post">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="../index.html">
+    <span class="nav__mark" aria-hidden="true">P</span>
+    <span class="nav__name">PHANTOM<em>怪盗日志 · TAKE YOUR HEART</em></span>
+  </a>
+  <nav class="nav__menu" id="navMenu" aria-label="主导航">
+    <a href="../index.html">首页<span>HOME</span></a>
+    <a href="../archive.html">学习日志<span>LOGBOOK</span></a>
+    <a href="../tags.html">标签<span>TAGS</span></a>
+    <a href="../about.html">关于<span>ABOUT</span></a>
+  </nav>
+  <div class="nav__side">
+    <button class="icon-btn" id="searchBtn" type="button" aria-label="搜索文章（快捷键 /）" title="搜索　／">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn icon-btn--text" id="settingsBtn" type="button"
+            popovertarget="settings" aria-label="阅读与外观设置" title="阅读与外观">
+      <span aria-hidden="true">Aa</span>
+    </button>
+    <button class="icon-btn nav__burger" id="burger" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="navMenu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+  <!-- 文章页骨架。外壳（导航 / 页脚 / 面板 / 脚本）在 tools/shell.tpl.html -->
+  <article class="post" data-read="fresh">
+    <header class="post-hero">
+      <div class="wrap post-hero__inner">
+        <nav class="crumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><i>/</i>
+          <a href="../archive.html">学习日志</a><i>/</i>
+          <span>渗透测试</span>
+        </nav>
+        <h1 class="post-title">ZoomEye 和子域名收集：先有一张资产地图，再谈打哪</h1>
+        <div class="post-meta">
+          <time datetime="2026-11-28">DATE&nbsp;<b>2026-11-28</b></time>
+          
+          <span>1019 字 · 约 3 分钟读完</span>
+          <span>FILE&nbsp;<b>2026-11-28-zoomeye-recon.md</b></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap post-body">
+      <div class="prose"><p>信息收集里最容易被跳过的一步是「把资产摊开」。拿到一个域名之后，先弄清它下面挂了哪些站、多少 IP、哪些端口对公网开着，后面才知道往哪打。</p>
+<h2 id="一zoomeye-是什么">一、ZoomEye 是什么<a class="h-anchor" href="#一zoomeye-是什么" aria-label="复制这一节的链接" data-anchor="一zoomeye-是什么"></a></h2>
+<p>ZoomEye（钟馗之眼）是国内的空间测绘平台。它的工作方式和搜索引擎相反：不是你去访问网站，而是它自己全网扫端口、抓 banner、存进数据库，你查的是它的缓存。</p>
+<p>所以搜出来的结果是「某个时间点它的扫描器看到了什么」，可能已经过期，也可能被 CDN 挡在后面。但用来做面量统计非常快。</p>
+<p>搜索框里输 <code>wordpress</code>，返回约 1846 万条，按网站类型筛出来 952 万条。</p>
+<p><img src="../assets/img/lab/zoomeye-wordpress.png" alt=""></p>
+<p>这就是空间测绘的意义：一句话的功夫，全网的 WordPress 站点数量级就摆在眼前了。</p>
+<h2 id="二随手点一个看细节">二、随手点一个看细节<a class="h-anchor" href="#二随手点一个看细节" aria-label="复制这一节的链接" data-anchor="二随手点一个看细节"></a></h2>
+<p>列表里挑一个，<code>ws.qau.edu.pk</code>，443 端口跑着 WordPress。点进去看 banner，两处比较扎眼。</p>
+<p>第一处，后台 <code>/wp-login.php</code> 对着公网开着，没有验证码，也没有失败锁定。</p>
+<p><img src="../assets/img/lab/zoomeye-wplogin.png" alt=""></p>
+<p>第二处，<code>/wp-json/wp/v2/users</code> 这个接口直接把用户列表返回了，JSON 里能读到管理员用户名 <code>idrees</code>。WordPress 从 4.7 开始默认允许匿名读这个接口，很多站装完就没管过。</p>
+<p><img src="../assets/img/lab/zoomeye-wpjson.png" alt=""></p>
+<p>这两条单独看都不算漏洞，合起来就是一条完整的路径：先拿到用户名，再去一个不限次数的登录页爆破。真实渗透里这种「拼起来才成立」的发现，比单个高危更有价值。</p>
+<h2 id="三子域名收集一条命令先拿个初稿">三、子域名收集：一条命令先拿个初稿<a class="h-anchor" href="#三子域名收集一条命令先拿个初稿" aria-label="复制这一节的链接" data-anchor="三子域名收集一条命令先拿个初稿"></a></h2>
+<p>ZoomEye 解决的是「有哪些类型的资产」，子域名解决的是「这个单位自己有哪些入口」。最省事的起手式是第三方被动 DNS 接口：</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -s <span class="hljs-string">&quot;https://api.hackertarget.com/hostsearch/?q=guet.edu.cn&quot;</span></code></pre></div>
+<p>返回是 <code>域名,IP</code> 一行一条。我跑了一遍，去重后的统计：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead><tbody><tr>
+<td>返回条数</td>
+<td>50（免费接口上限）</td>
+</tr>
+<tr>
+<td>去重子域名</td>
+<td>50</td>
+</tr>
+<tr>
+<td>去重 IP</td>
+<td>6</td>
+</tr>
+</tbody></table></div>
+<p>50 条里只有 6 个 IP，这个比例本身就在说话：大量子域指到了同一个地址上。按出现次数排，<code>202.103.243.105</code> 吃掉了绝大部分，剩下的分散在 <code>202.193.64.x</code> 和 <code>47.253.212.242</code>。</p>
+<p>这意味着两件事：</p>
+<ol>
+<li><code>202.103.243.105</code> 大概率是反向代理或者 WAF，所有子域都过它；</li>
+<li>真正的业务服务器藏在后面，直接扫这个 IP 意义不大，得从应用层打。</li>
+</ol>
+<p>常见的还有 <code>www</code>、<code>mail</code>、<code>cas</code>（统一认证）、<code>bkjw</code>（教务）、<code>dns</code>，这些名字能反推组织架构，也是钓鱼和撞库的首选目标。</p>
+<h2 id="四被动-dns-不够用的时候">四、被动 DNS 不够用的时候<a class="h-anchor" href="#四被动-dns-不够用的时候" aria-label="复制这一节的链接" data-anchor="四被动-dns-不够用的时候"></a></h2>
+<p>hackertarget 免费接口只给 50 条，想看全就得换来源。我常用的几个：</p>
+<div class="table-wrap"><table><thead><tr>
+<th>来源</th>
+<th>怎么用</th>
+<th>特点</th>
+</tr>
+</thead><tbody><tr>
+<td>crt.sh</td>
+<td><code>https://crt.sh/?q=%25.example.com&amp;output=json</code></td>
+<td>证书透明日志，新站也能查到</td>
+</tr>
+<tr>
+<td>ZoomEye</td>
+<td><code>site:&quot;example.com&quot;</code></td>
+<td>顺带看端口和组件</td>
+</tr>
+<tr>
+<td>搜索引擎</td>
+<td><code>site:example.com -www</code></td>
+<td>能捞出没做跳转的老页面</td>
+</tr>
+<tr>
+<td>字典爆破</td>
+<td>ffuf / gobuster 挂子域字典</td>
+<td>主动，能发现不解析到 DNS 的内网入口</td>
+</tr>
+</tbody></table></div>
+<p>crt.sh 的价值在于它记录的是证书签发，不是 DNS 解析。有些站解析记录早删了，证书日志里还留着，那就是已经下线但可能还有备份的旧系统。</p>
+<h2 id="五这些数据怎么用">五、这些数据怎么用<a class="h-anchor" href="#五这些数据怎么用" aria-label="复制这一节的链接" data-anchor="五这些数据怎么用"></a></h2>
+<p>收集完之后我会画一张表，三列足够：域名、IP、端口/组件。然后按「新不新、旧不旧」排序——最该先看的是那种挂着一套老 CMS、证书还剩几个月、没人维护的边缘系统。</p>
+<p>反过来，防守方看这件事的角度是：<strong>暴露面就是攻击面</strong>。上面那 50 个子域里，只要有一个是测试环境、忘记下线的旧后台、或者默认口令没改的设备，前面所有的边界防护都白做。</p>
+<p>所以真实的自查流程应该是：先用同样的被动手段把自己捞一遍，看有没有自己都不认识的资产，再决定哪些关掉、哪些加认证。这一步的性价比比装设备高得多。</p>
+</div>
+      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#一zoomeye-是什么" data-t="一zoomeye-是什么">一、ZoomEye 是什么</a></li><li class="lv2"><a href="#二随手点一个看细节" data-t="二随手点一个看细节">二、随手点一个看细节</a></li><li class="lv2"><a href="#三子域名收集一条命令先拿个初稿" data-t="三子域名收集一条命令先拿个初稿">三、子域名收集：一条命令先拿个初稿</a></li><li class="lv2"><a href="#四被动-dns-不够用的时候" data-t="四被动-dns-不够用的时候">四、被动 DNS 不够用的时候</a></li><li class="lv2"><a href="#五这些数据怎么用" data-t="五这些数据怎么用">五、这些数据怎么用</a></li></ul></aside>
+    </div>
+  </article>
+
+  <div class="wrap">
+    <div class="post-foot">
+      <div class="post-foot__tags"><span class="tag"><span>#ZoomEye</span></span><span class="tag"><span>#信息收集</span></span><span class="tag"><span>#子域名</span></span><span class="tag"><span>#空间测绘</span></span></div>
+      <nav class="pager" aria-label="上下篇"><a class="is-prev" href="2026-11-29-vsftpd-smiley.html"><span class="pager__dir">← NEWER</span><span class="pager__t">笑脸漏洞：vsftpd 2.3.4 里那个真的后门</span></a><a class="is-next" href="2026-11-27-curl-basics.html"><span class="pager__dir">OLDER →</span><span class="pager__t">curl 常用姿势：我平时真会敲的那几条</span></a></nav>
+    </div>
+  </div>
+
+  <section class="related"><div class="wrap"><h2 class="related__t">RELATED <i>相关阅读</i></h2><div class="related__grid"><a class="related__item" href="2026-09-17-web-recon-order.html"><span class="related__cat">渗透测试</span><span class="related__title">拿到授权目标之后，先按这个顺序收集信息</span><span class="related__meta">2026.09.17 · 3 min</span></a><a class="related__item" href="2026-11-29-vsftpd-smiley.html"><span class="related__cat">渗透测试</span><span class="related__title">笑脸漏洞：vsftpd 2.3.4 里那个真的后门</span><span class="related__meta">2026.11.29 · 2 min</span></a><a class="related__item" href="2026-11-27-curl-basics.html"><span class="related__cat">渗透测试</span><span class="related__title">curl 常用姿势：我平时真会敲的那几条</span><span class="related__meta">2026.11.27 · 1 min</span></a></div></div></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__big">PHANTOM<br>THIEF LOG</div>
+    <div class="foot__links">
+      <a href="../index.html">首页</a>
+      <a href="../archive.html">学习日志</a>
+      <a href="../tags.html">标签</a>
+      <a href="../about.html">关于</a>
+      <a href="../feed.xml">RSS</a>
+      <a href="https://github.com/phantom726" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot__copy">
+      <span>© 2026 <b>PHANTOM</b> · TAKE YOUR HEART</span>
+      <span><a href="../sitemap.xml">SITEMAP</a> · <a href="../feed.json">JSON FEED</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="返回顶部"><span>TOP</span></button>
+
+<!-- ============ 阅读与外观（原生 Popover） ============ -->
+<div class="panel" id="settings" popover>
+  <div class="panel__hd">READING SETUP<em>阅读与外观</em></div>
+
+  <div class="panel__row">
+    <span class="panel__lb">外观</span>
+    <div class="seg" role="group" aria-label="外观模式">
+      <button type="button" data-theme-opt="auto">跟随系统</button>
+      <button type="button" data-theme-opt="dark">深色</button>
+      <button type="button" data-theme-opt="paper">纸白</button>
+    </div>
+  </div>
+
+  <div class="panel__row">
+    <span class="panel__lb">正文字号</span>
+    <div class="seg">
+      <button type="button" data-fs="-1" aria-label="缩小字号">A−</button>
+      <button type="button" data-fs="0" aria-label="恢复默认字号">100%</button>
+      <button type="button" data-fs="1" aria-label="放大字号">A+</button>
+    </div>
+  </div>
+
+  <div class="panel__row">
+    <span class="panel__lb">动效</span>
+    <div class="seg">
+      <button type="button" data-motion-opt="on">全开</button>
+      <button type="button" data-motion-opt="off">减少</button>
+    </div>
+  </div>
+
+  <div class="panel__row">
+    <span class="panel__lb">界面音效</span>
+    <div class="seg">
+      <button type="button" data-sfx-opt="off">关</button>
+      <button type="button" data-sfx-opt="on">开</button>
+    </div>
+  </div>
+
+  <p class="panel__tip">设置存在本机浏览器里，不会上传。按 <kbd>Esc</kbd> 关闭。</p>
+</div>
+
+<!-- ============ 命令面板（原生 dialog，自带焦点管理） ============ -->
+<dialog class="palette" id="palette" aria-label="搜索与快捷命令">
+  <div class="palette__box">
+    <div class="palette__hd">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6" stroke-linecap="round"/></svg>
+      <input id="paletteInput" type="text" placeholder="搜索文章，或输入命令…"
+             autocomplete="off" autocorrect="off" spellcheck="false"
+             role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+      <span class="palette__kbd">ESC</span>
+    </div>
+    <ul class="palette__list" id="paletteList" role="listbox" aria-label="结果"></ul>
+    <div class="palette__ft">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>/</kbd> 唤起</span>
+      <span id="paletteCount"></span>
+    </div>
+  </div>
+</dialog>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<!-- 转场擦除：仅在不支持原生 View Transitions 的浏览器里启用 -->
+<div class="wipe" id="wipe" aria-hidden="true">
+  <div class="wipe__p"></div><div class="wipe__p"></div><div class="wipe__p"></div><div class="wipe__p"></div><div class="wipe__p"></div>
+  <div class="wipe__stamp"><span>PHANTOM</span></div>
+</div>
+
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__bar"><div class="loader__fill"></div></div>
+    <div class="loader__t">NOW <i>LOADING</i></div>
+    <div class="loader__s">PHANTOM THIEF LOG</div>
+  </div>
+</div>
+<noscript><style>
+  .loader{display:none!important}
+  .reveal,.pop,.p5-menu__item,.card-hero{opacity:1!important;transform:none!important}
+  .palette,.panel{display:none!important}
+</style></noscript>
+
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/posts-data.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
