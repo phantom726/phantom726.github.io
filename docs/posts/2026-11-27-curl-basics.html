@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>curl 常用姿势：我平时真会敲的那几条 | PHANTOM 怪盗日志</title>
-<meta name="description" content="curl 参数有几百个，实际用到的没几个。这篇只留我平时真的会敲的那几条，每条都有跑出来的结果，方便下次直接抄。">
+<meta name="description" content="curl 的参数两屏都放不下，真正常用的就那几条。这篇按顺序记一遍我当时敲的命令和原样输出，下次直接抄。">
 <meta name="author" content="Phantom">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PHANTOM 怪盗日志">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="curl 常用姿势：我平时真会敲的那几条 | PHANTOM 怪盗日志">
-<meta property="og:description" content="curl 参数有几百个，实际用到的没几个。这篇只留我平时真的会敲的那几条，每条都有跑出来的结果，方便下次直接抄。">
+<meta property="og:description" content="curl 的参数两屏都放不下，真正常用的就那几条。这篇按顺序记一遍我当时敲的命令和原样输出，下次直接抄。">
 <meta property="og:url" content="https://phantom726.github.io/posts/2026-11-27-curl-basics.html">
 <meta property="og:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="PHANTOM 怪盗日志">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="curl 常用姿势：我平时真会敲的那几条 | PHANTOM 怪盗日志">
-<meta name="twitter:description" content="curl 参数有几百个，实际用到的没几个。这篇只留我平时真的会敲的那几条，每条都有跑出来的结果，方便下次直接抄。">
+<meta name="twitter:description" content="curl 的参数两屏都放不下，真正常用的就那几条。这篇按顺序记一遍我当时敲的命令和原样输出，下次直接抄。">
 <meta name="twitter:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="article:published_time" content="2026-11-27T00:00:00+08:00">
-<meta property="article:modified_time" content="2026-11-27T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-02T00:00:00+08:00">
 <meta property="article:section" content="渗透测试">
 <meta property="article:tag" content="curl">
 <meta property="article:tag" content="HTTP">
@@ -80,10 +80,10 @@
       "@id": "https://phantom726.github.io/posts/2026-11-27-curl-basics.html#post",
       "headline": "curl 常用姿势：我平时真会敲的那几条",
       "name": "curl 常用姿势：我平时真会敲的那几条",
-      "description": "curl 参数有几百个，实际用到的没几个。这篇只留我平时真的会敲的那几条，每条都有跑出来的结果，方便下次直接抄。",
+      "description": "curl 的参数两屏都放不下，真正常用的就那几条。这篇按顺序记一遍我当时敲的命令和原样输出，下次直接抄。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-02",
       "url": "https://phantom726.github.io/posts/2026-11-27-curl-basics.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -100,8 +100,8 @@
       },
       "articleSection": "渗透测试",
       "keywords": "curl, HTTP, 命令行",
-      "wordCount": 498,
-      "timeRequired": "PT1M",
+      "wordCount": 665,
+      "timeRequired": "PT2M",
       "image": "https://phantom726.github.io/assets/img/og.png"
     },
     {
@@ -177,120 +177,112 @@
         <h1 class="post-title">curl 常用姿势：我平时真会敲的那几条</h1>
         <div class="post-meta">
           <time datetime="2026-11-27">DATE&nbsp;<b>2026-11-27</b></time>
-          
-          <span>498 字 · 约 1 分钟读完</span>
+          <span>UPDATED&nbsp;<b>2026-12-02</b></span>
+          <span>665 字 · 约 2 分钟读完</span>
           <span>FILE&nbsp;<b>2026-11-27-curl-basics.md</b></span>
         </div>
       </div>
     </header>
 
     <div class="wrap post-body">
-      <div class="prose"><p>curl 的 <code>--help</code> 打印出来两屏都放不下，但真正常用的就那几条。下面每一条我都实际跑过，输出原样贴出来。</p>
-<h2 id="一只看响应头">一、只看响应头<a class="h-anchor" href="#一只看响应头" aria-label="复制这一节的链接" data-anchor="一只看响应头"></a></h2>
+      <div class="prose"><p>实验目的：把 curl 在渗透测试里最常用的几条命令走一遍，每条都记下真实输出。</p>
+<p>系统环境：Windows 11，PowerShell 调用 C:\Windows\System32\curl.exe；本机另有皮卡丘靶场跑在 8080</p>
+<p>实验工具：curl 8.x</p>
+<h2 id="实施细节">实施细节<a class="h-anchor" href="#实施细节" aria-label="复制这一节的链接" data-anchor="实施细节"></a></h2>
+<p>1、只看响应头。加 -I 发的是 HEAD 请求，只要头部不要正文。</p>
 <div class="code" data-lang="BASH" data-lines="1">
 <div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-bash">curl -I https://www.guet.edu.cn</code></pre></div>
-<div class="code" data-lang="CODE" data-lines="5">
-<div class="code__bar"><span class="code__lang">CODE</span><span class="code__lines">5 行</span></div>
-<pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">403</span> Forbidden
-<span class="hljs-attribute">Server</span><span class="hljs-punctuation">: </span>none
-<span class="hljs-attribute">Date</span><span class="hljs-punctuation">: </span>Wed, 02 Dec 2026 10:23:38 GMT
-<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
-<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive</code></pre></div>
-<p><code>-I</code> 发的是 HEAD 请求，只要头部不要正文。这里返回 403 是个典型情况：不少 WAF 直接拒绝 HEAD，看到 403 别以为站点挂了，换成 GET 再看一眼。</p>
-<h2 id="二存成文件同时把状态码和时间打出来">二、存成文件，同时把状态码和时间打出来<a class="h-anchor" href="#二存成文件同时把状态码和时间打出来" aria-label="复制这一节的链接" data-anchor="二存成文件同时把状态码和时间打出来"></a></h2>
+<p>输出：</p>
+<div class="code" data-lang="TEXT" data-lines="5">
+<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">5 行</span></div>
+<pre><code class="hljs language-text">HTTP/1.1 403 Forbidden
+Server: none
+Date: Wed, 02 Dec 2026 10:23:38 GMT
+Content-Type: text/html
+Connection: keep-alive</code></pre></div>
+<p>分析：这里返回 403 是个典型情况，不少 WAF 直接拒绝 HEAD。看到 403 别以为站点挂了，换成 GET 再看一眼。</p>
+<p>2、存成文件，同时把状态码和耗时打出来。</p>
 <div class="code" data-lang="BASH" data-lines="1">
 <div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-bash">curl -o page.html -w <span class="hljs-string">&quot;code=%{http_code} size=%{size_download} time=%{time_total}s\n&quot;</span> https://www.guet.edu.cn</code></pre></div>
-<div class="code" data-lang="CODE" data-lines="1">
-<div class="code__bar"><span class="code__lang">CODE</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs"><span class="hljs-attribute">code</span>=<span class="hljs-number">200</span> size=<span class="hljs-number">159616</span> time=<span class="hljs-number">0</span>.<span class="hljs-number">057534</span>s</code></pre></div>
-<p><code>-o</code> 存盘，<code>-w</code> 按格式打统计。<code>%{http_code}</code> 看结果，<code>%{size_download}</code> 看返回了多少字节，<code>%{time_total}</code> 看总耗时——批量测活的时候这三样比正文有用得多。只要状态码不存盘就写 <code>-o NUL</code>。</p>
-<h2 id="三发-post-表单">三、发 POST 表单<a class="h-anchor" href="#三发-post-表单" aria-label="复制这一节的链接" data-anchor="三发-post-表单"></a></h2>
+<p>输出：</p>
+<div class="code" data-lang="TEXT" data-lines="1">
+<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-text">code=200 size=159616 time=0.057534s</code></pre></div>
+<p>分析：-o 存盘，-w 按格式打统计。%{http_code} 看结果，%{size_download} 看返回了多少字节，%{time_total} 看总耗时。批量测活的时候这三样比正文有用。只要状态码不存盘就写 -o NUL。</p>
+<p>3、发 POST 表单。拿本机皮卡丘的注入页试。</p>
 <div class="code" data-lang="BASH" data-lines="1">
 <div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs language-bash">curl -X POST -d <span class="hljs-string">&quot;id=1&amp;submit=submit&quot;</span> http://127.0.0.1:8080/vul/sqli/sqli_id.php</code></pre></div>
-<div class="code" data-lang="CODE" data-lines="1">
-<div class="code__bar"><span class="code__lang">CODE</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs">&lt;p <span class="hljs-keyword">class</span>=<span class="hljs-string">&#x27;notice&#x27;</span>&gt;hello,vince &lt;br /&gt;your email <span class="hljs-keyword">is</span>: <span class="hljs-symbol">hacked@</span>evil.com&lt;/p&gt;</code></pre></div>
-<p><code>-d</code> 默认就是 POST，<code>-X POST</code> 其实可以省。多个 <code>-d</code> 会用 <code>&amp;</code> 拼接，所以 <code>-d &quot;a=1&quot; -d &quot;b=2&quot;</code> 和 <code>-d &quot;a=1&amp;b=2&quot;</code> 等价。</p>
-<h2 id="四自定义请求头">四、自定义请求头<a class="h-anchor" href="#四自定义请求头" aria-label="复制这一节的链接" data-anchor="四自定义请求头"></a></h2>
+<pre><code class="hljs language-bash">curl -s -X POST -d <span class="hljs-string">&quot;id=1&amp;submit=submit&quot;</span> http://127.0.0.1:8080/vul/sqli/sqli_id.php</code></pre></div>
+<p>输出：</p>
+<div class="code" data-lang="TEXT" data-lines="1">
+<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-text">&lt;p class=&#x27;notice&#x27;&gt;hello,vince &lt;br /&gt;your email is: hacked@evil.com&lt;/p&gt;</code></pre></div>
+<p>分析：-d 默认就是 POST，-X POST 可以省。多个 -d 会用 &amp; 拼起来，所以 -d &quot;a=1&quot; -d &quot;b=2&quot; 和 -d &quot;a=1&amp;b=2&quot; 等价。</p>
+<p>4、自定义请求头。改 User-Agent 用 -A，改别的头用 -H。</p>
 <div class="code" data-lang="BASH" data-lines="1">
 <div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-bash">curl -A <span class="hljs-string">&quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) MozillaCurl&quot;</span> -o NUL -w <span class="hljs-string">&quot;ua-sent code=%{http_code}\n&quot;</span> https://www.guet.edu.cn</code></pre></div>
-<div class="code" data-lang="CODE" data-lines="1">
-<div class="code__bar"><span class="code__lang">CODE</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs"><span class="hljs-attribute">ua</span>-sent code=<span class="hljs-number">200</span></code></pre></div>
-<p><code>-A</code> 是 <code>-H &quot;User-Agent: ...&quot;</code> 的简写。要改别的头就直接 <code>-H &quot;X-Forwarded-For: 127.0.0.1&quot;</code>，可以叠多个 <code>-H</code>。抓包看到目标校验了某个头，用这条复现最快。</p>
-<h2 id="五跟随跳转并看最终落到哪">五、跟随跳转，并看最终落到哪<a class="h-anchor" href="#五跟随跳转并看最终落到哪" aria-label="复制这一节的链接" data-anchor="五跟随跳转并看最终落到哪"></a></h2>
+<p>输出：</p>
+<div class="code" data-lang="TEXT" data-lines="1">
+<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-text">ua-sent code=200</code></pre></div>
+<p>分析：抓包看到目标校验了某个头，用这条最快复现。-H 可以叠多个，X-Forwarded-For、Referer、Cookie 都是这么塞的。</p>
+<p>5、跟随跳转，并看最后落到哪。</p>
 <div class="code" data-lang="BASH" data-lines="1">
 <div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-bash">curl -L -o NUL -w <span class="hljs-string">&quot;redirect=%{http_code} -&gt; %{url_effective}\n&quot;</span> http://www.guet.edu.cn</code></pre></div>
-<div class="code" data-lang="CODE" data-lines="1">
-<div class="code__bar"><span class="code__lang">CODE</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs"><span class="hljs-attr">redirect</span>=<span class="hljs-number">200</span> -&gt; https://www.guet.edu.cn/</code></pre></div>
-<p><code>-L</code> 自动跟随 3xx，<code>%{url_effective}</code> 是最后一跳的地址。http 跳 https 的站很多，不加 <code>-L</code> 你只会拿到一个 301 和空正文，然后误判成「没内容」。</p>
-<h2 id="六几个我常用的组合">六、几个我常用的组合<a class="h-anchor" href="#六几个我常用的组合" aria-label="复制这一节的链接" data-anchor="六几个我常用的组合"></a></h2>
-<div class="table-wrap"><table><thead><tr>
-<th>场景</th>
-<th>命令</th>
-</tr>
-</thead><tbody><tr>
-<td>测活只看码</td>
-<td><code>curl -s -o NUL -w &quot;%{http_code}\n&quot; URL</code></td>
-</tr>
-<tr>
-<td>忽略证书错误</td>
-<td><code>curl -k URL</code></td>
-</tr>
-<tr>
-<td>带 Cookie</td>
-<td><code>curl -b &quot;PHPSESSID=xxx; security=low&quot; URL</code></td>
-</tr>
-<tr>
-<td>存 Cookie</td>
-<td><code>curl -c cookie.txt URL</code></td>
-</tr>
-<tr>
-<td>上传文件</td>
-<td><code>curl -F &quot;file=@shell.php;type=image/jpeg&quot; URL</code></td>
-</tr>
-<tr>
-<td>JSON 提交</td>
-<td><code>curl -H &quot;Content-Type: application/json&quot; -d &#39;{&quot;a&quot;:1}&#39; URL</code></td>
-</tr>
-<tr>
-<td>只用正文里的某段</td>
-<td><code>curl -s URL | findstr /i &quot;notice&quot;</code></td>
-</tr>
-<tr>
-<td>指定出口 IP</td>
-<td><code>curl --interface 192.168.110.1 URL</code></td>
-</tr>
-<tr>
-<td>限速</td>
-<td><code>curl --limit-rate 200k -O URL</code></td>
-</tr>
-</tbody></table></div>
-<p>PowerShell 里管道接 <code>findstr</code>、<code>Select-String</code> 都行，别用 <code>grep</code>，Windows 上默认没有。</p>
-<h2 id="七两个容易踩的坑">七、两个容易踩的坑<a class="h-anchor" href="#七两个容易踩的坑" aria-label="复制这一节的链接" data-anchor="七两个容易踩的坑"></a></h2>
-<p><strong>第一个：<code>-d</code> 会改 Content-Type。</strong> 用了 <code>-d</code>，curl 自动加 <code>Content-Type: application/x-www-form-urlencoded</code>；要发 JSON 必须自己用 <code>-H</code> 覆盖，不然服务端解析不出来。</p>
-<p><strong>第二个：Windows 的引号。</strong> <code>-d &#39;{&quot;a&quot;:1}&#39;</code> 在 PowerShell 里会被拆掉，写成 <code>-d &#39;{\&quot;a\&quot;:1}&#39;</code> 或者用 <code>--data-binary &quot;@body.json&quot;</code> 从文件读。批量测试时后者更省心。</p>
-<h2 id="八一句话总结">八、一句话总结<a class="h-anchor" href="#八一句话总结" aria-label="复制这一节的链接" data-anchor="八一句话总结"></a></h2>
-<p>curl 的价值在于「把浏览器做的事拆成一条命令」。改一个头、换一个参数、只看状态码，都是浏览器做不到或者做起来很麻烦的事。写 exp、测注入点、验证 SSRF，第一反应应该是它。</p>
+<p>输出：</p>
+<div class="code" data-lang="TEXT" data-lines="1">
+<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-text">redirect=200 -&gt; https://www.guet.edu.cn/</code></pre></div>
+<p>分析：-L 自动跟 3xx，%{url_effective} 是最后一跳的地址。http 跳 https 的站很多，不加 -L 只会拿到一个 301 和空正文，然后误判成没内容。</p>
+<p>6、测活只看码。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -s -o NUL -w <span class="hljs-string">&quot;%{http_code}\n&quot;</span> https://www.guet.edu.cn</code></pre></div>
+<p>7、忽略证书错误。遇到自签证书的站，不加 -k 直接报错退出。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -k https://192.168.110.128/</code></pre></div>
+<p>8、带 Cookie 复现登录态。打 DVWA 这类要安全级别的靶场必用。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -b <span class="hljs-string">&quot;PHPSESSID=xxx; security=low&quot;</span> http://192.168.110.129/dvwa/vulnerabilities/sqli/</code></pre></div>
+<p>9、存 Cookie，登录一次之后后面都带着。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -c cookie.txt -d <span class="hljs-string">&quot;username=admin&amp;password=password&quot;</span> http://192.168.110.129/dvwa/login.php</code></pre></div>
+<p>10、上传文件，顺便伪造类型。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -F <span class="hljs-string">&quot;file=@shell.php;type=image/jpeg&quot;</span> http://127.0.0.1:8080/vul/unsafeupload/clientcheck.php</code></pre></div>
+<p>11、提交 JSON。注意 -d 会自动把 Content-Type 改成表单格式，要发 JSON 必须自己用 -H 覆盖。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> -d <span class="hljs-string">&quot;{\&quot;a\&quot;:1}&quot;</span> http://127.0.0.1:8080/api</code></pre></div>
+<p>12、从正文里筛东西。Windows 上管道接 findstr 或者 Select-String，没有 grep。</p>
+<div class="code" data-lang="BASH" data-lines="1">
+<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-bash">curl -s http://127.0.0.1:8080/vul/sqli/sqli_id.php | findstr /i <span class="hljs-string">&quot;notice&quot;</span></code></pre></div>
+<p>13、两个容易踩的坑。第一，PowerShell 里 -d &#39;{&quot;a&quot;:1}&#39; 会被拆掉，写成 -d &#39;{&quot;a&quot;:1}&#39;，或者用 --data-binary &quot;@body.json&quot; 从文件读，批量测试时后者更省心。第二，Windows 的 curl 是内置的 System32 版本，个别参数和老版本不一样，报错先 curl -V 看一眼版本。</p>
+<h2 id="实验小结">实验小结<a class="h-anchor" href="#实验小结" aria-label="复制这一节的链接" data-anchor="实验小结"></a></h2>
+<p>curl 的价值是把浏览器做的事拆成一条命令。改一个头、换一个参数、只看状态码，都是浏览器做起来很麻烦的事。</p>
+<p>写 exp、测注入点、验证 SSRF，第一反应都应该是它。参数不用背全，把这几条用熟就够了。</p>
 </div>
-      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#一只看响应头" data-t="一只看响应头">一、只看响应头</a></li><li class="lv2"><a href="#二存成文件同时把状态码和时间打出来" data-t="二存成文件同时把状态码和时间打出来">二、存成文件，同时把状态码和时间打出来</a></li><li class="lv2"><a href="#三发-post-表单" data-t="三发-post-表单">三、发 POST 表单</a></li><li class="lv2"><a href="#四自定义请求头" data-t="四自定义请求头">四、自定义请求头</a></li><li class="lv2"><a href="#五跟随跳转并看最终落到哪" data-t="五跟随跳转并看最终落到哪">五、跟随跳转，并看最终落到哪</a></li><li class="lv2"><a href="#六几个我常用的组合" data-t="六几个我常用的组合">六、几个我常用的组合</a></li><li class="lv2"><a href="#七两个容易踩的坑" data-t="七两个容易踩的坑">七、两个容易踩的坑</a></li><li class="lv2"><a href="#八一句话总结" data-t="八一句话总结">八、一句话总结</a></li></ul></aside>
+      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#实施细节" data-t="实施细节">实施细节</a></li><li class="lv2"><a href="#实验小结" data-t="实验小结">实验小结</a></li></ul></aside>
     </div>
   </article>
 
   <div class="wrap">
     <div class="post-foot">
       <div class="post-foot__tags"><span class="tag"><span>#curl</span></span><span class="tag"><span>#HTTP</span></span><span class="tag"><span>#命令行</span></span></div>
-      <nav class="pager" aria-label="上下篇"><a class="is-prev" href="2026-11-28-zoomeye-recon.html"><span class="pager__dir">← NEWER</span><span class="pager__t">ZoomEye 和子域名收集：先有一张资产地图，再谈打哪</span></a><a class="is-next" href="2026-11-26-webshell-antsword.html"><span class="pager__dir">OLDER →</span><span class="pager__t">一句话木马和蚁剑：拿到上传点之后怎么把权限稳住</span></a></nav>
+      <nav class="pager" aria-label="上下篇"><a class="is-prev" href="2026-11-28-zoomeye-recon.html"><span class="pager__dir">← NEWER</span><span class="pager__t">ZoomEye 和子域名收集：先有一张资产地图</span></a><a class="is-next" href="2026-11-26-webshell-antsword.html"><span class="pager__dir">OLDER →</span><span class="pager__t">一句话木马和蚁剑：拿到上传点之后怎么把权限稳住</span></a></nav>
     </div>
   </div>
 
-  <section class="related"><div class="wrap"><h2 class="related__t">RELATED <i>相关阅读</i></h2><div class="related__grid"><a class="related__item" href="2026-12-01-kali-74-mysql-attack.html"><span class="related__cat">渗透测试</span><span class="related__title">课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍</span><span class="related__meta">2026.12.01 · 2 min</span></a><a class="related__item" href="2026-11-29-vsftpd-smiley.html"><span class="related__cat">渗透测试</span><span class="related__title">笑脸漏洞：vsftpd 2.3.4 里那个真的后门</span><span class="related__meta">2026.11.29 · 2 min</span></a><a class="related__item" href="2026-11-28-zoomeye-recon.html"><span class="related__cat">渗透测试</span><span class="related__title">ZoomEye 和子域名收集：先有一张资产地图，再谈打哪</span><span class="related__meta">2026.11.28 · 3 min</span></a></div></div></section>
+  <section class="related"><div class="wrap"><h2 class="related__t">RELATED <i>相关阅读</i></h2><div class="related__grid"><a class="related__item" href="2026-12-01-kali-74-mysql-attack.html"><span class="related__cat">渗透测试</span><span class="related__title">课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍</span><span class="related__meta">2026.12.01 · 3 min</span></a><a class="related__item" href="2026-11-29-vsftpd-smiley.html"><span class="related__cat">渗透测试</span><span class="related__title">笑脸漏洞：vsftpd 2.3.4 里那个真的后门</span><span class="related__meta">2026.11.29 · 2 min</span></a><a class="related__item" href="2026-11-28-zoomeye-recon.html"><span class="related__cat">渗透测试</span><span class="related__title">ZoomEye 和子域名收集：先有一张资产地图</span><span class="related__meta">2026.11.28 · 3 min</span></a></div></div></section>
 
 </main>
 

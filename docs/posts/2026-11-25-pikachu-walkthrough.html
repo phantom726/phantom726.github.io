@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>皮卡丘靶场：十二个漏洞的成因、复现和改法 | PHANTOM 怪盗日志</title>
-<meta name="description" content="皮卡丘把常见的 Web 漏洞各做了一个页面，每个页面都留着可以照抄的坏代码。练完一轮我的感受是：漏洞几乎都出在同一件事上——把用户输入当成了代码或者 SQL 的一部分。">
+<title>皮卡丘靶场通关记录：十二个页面，十二行坏代码 | PHANTOM 怪盗日志</title>
+<meta name="description" content="皮卡丘把常见 Web 漏洞各做了一个页面，页面右边就贴着源码。练完一轮的结论是漏洞几乎都出在同一件事上，把用户输入当成了代码或者 SQL 的一部分。">
 <meta name="author" content="Phantom">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
@@ -14,19 +14,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PHANTOM 怪盗日志">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="皮卡丘靶场：十二个漏洞的成因、复现和改法 | PHANTOM 怪盗日志">
-<meta property="og:description" content="皮卡丘把常见的 Web 漏洞各做了一个页面，每个页面都留着可以照抄的坏代码。练完一轮我的感受是：漏洞几乎都出在同一件事上——把用户输入当成了代码或者 SQL 的一部分。">
+<meta property="og:title" content="皮卡丘靶场通关记录：十二个页面，十二行坏代码 | PHANTOM 怪盗日志">
+<meta property="og:description" content="皮卡丘把常见 Web 漏洞各做了一个页面，页面右边就贴着源码。练完一轮的结论是漏洞几乎都出在同一件事上，把用户输入当成了代码或者 SQL 的一部分。">
 <meta property="og:url" content="https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html">
 <meta property="og:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PHANTOM 怪盗日志">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="皮卡丘靶场：十二个漏洞的成因、复现和改法 | PHANTOM 怪盗日志">
-<meta name="twitter:description" content="皮卡丘把常见的 Web 漏洞各做了一个页面，每个页面都留着可以照抄的坏代码。练完一轮我的感受是：漏洞几乎都出在同一件事上——把用户输入当成了代码或者 SQL 的一部分。">
+<meta name="twitter:title" content="皮卡丘靶场通关记录：十二个页面，十二行坏代码 | PHANTOM 怪盗日志">
+<meta name="twitter:description" content="皮卡丘把常见 Web 漏洞各做了一个页面，页面右边就贴着源码。练完一轮的结论是漏洞几乎都出在同一件事上，把用户输入当成了代码或者 SQL 的一部分。">
 <meta name="twitter:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="article:published_time" content="2026-11-25T00:00:00+08:00">
-<meta property="article:modified_time" content="2026-11-25T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-02T00:00:00+08:00">
 <meta property="article:section" content="渗透测试">
 <meta property="article:tag" content="皮卡丘">
 <meta property="article:tag" content="Web安全">
@@ -80,12 +80,12 @@
     {
       "@type": "BlogPosting",
       "@id": "https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html#post",
-      "headline": "皮卡丘靶场：十二个漏洞的成因、复现和改法",
-      "name": "皮卡丘靶场：十二个漏洞的成因、复现和改法",
-      "description": "皮卡丘把常见的 Web 漏洞各做了一个页面，每个页面都留着可以照抄的坏代码。练完一轮我的感受是：漏洞几乎都出在同一件事上——把用户输入当成了代码或者 SQL 的一部分。",
+      "headline": "皮卡丘靶场通关记录：十二个页面，十二行坏代码",
+      "name": "皮卡丘靶场通关记录：十二个页面，十二行坏代码",
+      "description": "皮卡丘把常见 Web 漏洞各做了一个页面，页面右边就贴着源码。练完一轮的结论是漏洞几乎都出在同一件事上，把用户输入当成了代码或者 SQL 的一部分。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-25",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-02",
       "url": "https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -102,7 +102,7 @@
       },
       "articleSection": "渗透测试",
       "keywords": "皮卡丘, Web安全, SQL注入, XSS, 文件上传",
-      "wordCount": 960,
+      "wordCount": 1115,
       "timeRequired": "PT3M",
       "image": "https://phantom726.github.io/assets/img/og.png"
     },
@@ -124,7 +124,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "皮卡丘靶场：十二个漏洞的成因、复现和改法",
+          "name": "皮卡丘靶场通关记录：十二个页面，十二行坏代码",
           "item": "https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html"
         }
       ]
@@ -176,138 +176,116 @@
           <a href="../archive.html">学习日志</a><i>/</i>
           <span>渗透测试</span>
         </nav>
-        <h1 class="post-title">皮卡丘靶场：十二个漏洞的成因、复现和改法</h1>
+        <h1 class="post-title">皮卡丘靶场通关记录：十二个页面，十二行坏代码</h1>
         <div class="post-meta">
           <time datetime="2026-11-25">DATE&nbsp;<b>2026-11-25</b></time>
-          
-          <span>960 字 · 约 3 分钟读完</span>
+          <span>UPDATED&nbsp;<b>2026-12-02</b></span>
+          <span>1115 字 · 约 3 分钟读完</span>
           <span>FILE&nbsp;<b>2026-11-25-pikachu-walkthrough.md</b></span>
         </div>
       </div>
     </header>
 
     <div class="wrap post-body">
-      <div class="prose"><p>皮卡丘（Pikachu）是本机 phpstudy 起的，PHP 7.3 + MySQL 5.7，访问 <code>http://127.0.0.1:8080</code>。它和 DVWA 的区别是：每个漏洞页旁边就放着对应的源码，错在哪一眼能看见。</p>
-<p>下面按我练的顺序记，每节只留四样东西：原理一句、源码哪里错、怎么打通、怎么改。</p>
-<h2 id="一暴力破解">一、暴力破解<a class="h-anchor" href="#一暴力破解" aria-label="复制这一节的链接" data-anchor="一暴力破解"></a></h2>
-<p>登录处理没有失败计数，也没有验证码，同一个账号可以无限次试。</p>
-<div class="code" data-lang="PHP" data-lines="6">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">6 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-comment">// bf_form.php 第 25-37 行</span>
-<span class="hljs-variable">$line_pre</span> = <span class="hljs-variable">$link</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;select * from member where username=? and password=?&quot;</span>);
+      <div class="prose"><p>实验目的：把 Pikachu 靶场里的 Web 漏洞逐个打通，看清每个漏洞在源码里错在哪一行，以及应该怎么改。</p>
+<p>系统环境：Windows 物理机 + phpStudy（PHP 7.3.4、MySQL 5.7.26），靶场地址 <code>http://127.0.0.1:8080</code></p>
+<p>实验工具：浏览器、Burp Suite、蚁剑</p>
+<h2 id="实施细节">实施细节<a class="h-anchor" href="#实施细节" aria-label="复制这一节的链接" data-anchor="实施细节"></a></h2>
+<p>1、进首页看结构。左边菜单按漏洞类型分栏，点进去右边直接贴着这个页面的源码。这点比 DVWA 方便，动手之前能先看清错在哪一行。</p>
+<p>2、暴力破解。登录接口没有失败计数，也没有验证码，同一个账号可以一直试。Burp 挂字典跑一会儿就出结果。</p>
+<p>源码在 vul/bf/bf_form.php：</p>
+<div class="code" data-lang="PHP" data-lines="4">
+<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">4 行</span></div>
+<pre><code class="hljs language-php"><span class="hljs-variable">$line_pre</span> = <span class="hljs-variable">$link</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;select * from member where username=? and password=?&quot;</span>);
 <span class="hljs-variable">$line_pre</span>-&gt;<span class="hljs-title function_ invoke__">bind_param</span>(<span class="hljs-string">&#x27;ss&#x27;</span>, <span class="hljs-variable">$username</span>, <span class="hljs-variable">$password</span>);
-<span class="hljs-keyword">if</span> (<span class="hljs-variable">$line_pre</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>()) {
-    <span class="hljs-variable">$line_pre</span>-&gt;<span class="hljs-title function_ invoke__">store_result</span>();
-    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$line_pre</span>-&gt;num_rows &gt; <span class="hljs-number">0</span>) {   <span class="hljs-comment">// 命中就成功，错多少次都无所谓</span></code></pre></div>
-<p>burpsuite 挂个字典跑，<code>admin / 123456</code> 很快就出来。改法有三条一起上：失败五次锁十分钟、加验证码、口令不存明文。</p>
-<h2 id="二反射型-xss">二、反射型 XSS<a class="h-anchor" href="#二反射型-xss" aria-label="复制这一节的链接" data-anchor="二反射型-xss"></a></h2>
-<p><code>message</code> 参数直接拼进 HTML，浏览器把它当标签解析。</p>
+<span class="hljs-variable">$line_pre</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$line_pre</span>-&gt;num_rows &gt; <span class="hljs-number">0</span>) {   <span class="hljs-comment">// 命中就算成功，错多少次都不管</span></code></pre></div>
+<p>分析：SQL 写的是预处理，本身没问题。缺的是登录失败的处理，所以挡在前面的只有口令强度。</p>
+<p>改法三条一起上：失败五次锁十分钟、加验证码、口令用 bcrypt 存。</p>
+<p>3、反射型 XSS。message 参数拼进页面，浏览器把它当标签解析。</p>
 <div class="code" data-lang="PHP" data-lines="1">
 <div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-php"><span class="hljs-variable">$html</span> .= <span class="hljs-string">&quot;&lt;p class=&#x27;notice&#x27;&gt;who is <span class="hljs-subst">{$_GET[&#x27;message&#x27;]}</span>,i don&#x27;t care!&lt;/p&gt;&quot;</span>;</code></pre></div>
-<p>访问 <code>/vul/xss/xss_reflected.php?message=&lt;script&gt;...&lt;/script&gt;</code>，脚本立刻执行。</p>
+<p>访问 /vul/xss/xss_reflected.php?message=<script>alert(1)</script>，脚本立刻执行。</p>
 <p><img src="../assets/img/lab/pika-xss-reflected.png" alt=""></p>
-<p>修复用 <code>htmlspecialchars($message, ENT_QUOTES, &#39;UTF-8&#39;)</code> 输出，再加上 <code>Content-Security-Policy</code>。</p>
-<h2 id="三存储型-xss">三、存储型 XSS<a class="h-anchor" href="#三存储型-xss" aria-label="复制这一节的链接" data-anchor="三存储型-xss"></a></h2>
-<p>留言内容入库时原样存，取出来时原样打印，等于把脚本存进了数据库，谁打开留言板谁中招。</p>
+<p>改法：输出前过一遍 htmlspecialchars($message, ENT_QUOTES, &#39;UTF-8&#39;)，再补一条 CSP。</p>
+<p>4、存储型 XSS。留言入库时原样存，取出来原样打印，等于把脚本存进了数据库。</p>
 <div class="code" data-lang="PHP" data-lines="4">
 <div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">4 行</span></div>
 <pre><code class="hljs language-php"><span class="hljs-variable">$query</span> = <span class="hljs-string">&quot;insert into xssblind values(..., &#x27;<span class="hljs-subst">{$content}</span>&#x27;, now())&quot;</span>;
 <span class="hljs-keyword">while</span> (<span class="hljs-variable">$data</span> = <span class="hljs-title function_ invoke__">mysqli_fetch_assoc</span>(<span class="hljs-variable">$result</span>)) {
-    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;p class=&#x27;con&#x27;&gt;<span class="hljs-subst">{$data[&#x27;content&#x27;]}</span>&lt;/p&gt;&quot;</span>;   <span class="hljs-comment">// 原样输出</span>
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;p class=&#x27;con&#x27;&gt;<span class="hljs-subst">{$data[&#x27;content&#x27;]}</span>&lt;/p&gt;&quot;</span>;
 }</code></pre></div>
 <p><img src="../assets/img/lab/pika-xss-stored.png" alt=""></p>
-<p>存储型的危害比反射型大得多，因为不需要诱导点击。修复同样是输出转义，入库存原样没关系。</p>
-<h2 id="四sql-注入">四、SQL 注入<a class="h-anchor" href="#四sql-注入" aria-label="复制这一节的链接" data-anchor="四sql-注入"></a></h2>
-<p><code>id</code> 参数没有引号包裹，也没有过滤，直接进了 SQL 语句。</p>
-<div class="code" data-lang="PHP" data-lines="2">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">2 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-variable">$id</span> = <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;id&#x27;</span>];
-<span class="hljs-variable">$query</span> = <span class="hljs-string">&quot;select username,email from member where id=<span class="hljs-subst">$id</span>&quot;</span>;</code></pre></div>
-<p>先测 <code>1</code>，再测 <code>1 union select username,password from users</code>。原查询返回两列，union 也凑两列，账号和 MD5 就一起打出来了。</p>
-<p><img src="../assets/img/lab/pika-sqli-union.png" alt=""></p>
-<p><code>e10adc3949ba59abbe56e057f20f883e</code> 是 <code>123456</code> 的 MD5，拿去反查就出明文。修复用预处理语句，这是唯一可靠的做法：</p>
-<div class="code" data-lang="PHP" data-lines="2">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">2 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$link</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;select username,email from member where id=?&quot;</span>);
-<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bind_param</span>(<span class="hljs-string">&#x27;i&#x27;</span>, <span class="hljs-variable">$id</span>);</code></pre></div>
-<h2 id="五命令执行">五、命令执行<a class="h-anchor" href="#五命令执行" aria-label="复制这一节的链接" data-anchor="五命令执行"></a></h2>
-<p>ping 页把 IP 直接接在 <code>shell_exec</code> 后面。</p>
+<p>分析：反射型要人点链接，存储型不用，谁打开留言板谁中招，危害高一个量级。修复位置一样，都在输出侧。</p>
+<p>5、CSRF。改资料的表单没有 token，改完直接跳转。</p>
 <div class="code" data-lang="PHP" data-lines="3">
 <div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">3 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-keyword">if</span> (<span class="hljs-title function_ invoke__">stristr</span>(<span class="hljs-title function_ invoke__">php_uname</span>(<span class="hljs-string">&#x27;s&#x27;</span>), <span class="hljs-string">&#x27;windows&#x27;</span>)) {
-    <span class="hljs-variable">$result</span> .= <span class="hljs-title function_ invoke__">shell_exec</span>(<span class="hljs-string">&#x27;ping &#x27;</span> . <span class="hljs-variable">$ip</span>);
-}</code></pre></div>
-<p>提交 <code>127.0.0.1 &amp; whoami</code>，ping 结果后面就多了一行账号。</p>
+<pre><code class="hljs language-php"><span class="hljs-comment">// vul/csrf/csrfget/csrf_get_edit.php</span>
+<span class="hljs-variable">$query</span> = <span class="hljs-string">&quot;update member set sex=&#x27;<span class="hljs-subst">{$_GET[&#x27;sex&#x27;]}</span>&#x27;,phonenum=&#x27;<span class="hljs-subst">{$_GET[&#x27;phonenum&#x27;]}</span>&#x27; where username=&#x27;<span class="hljs-subst">{$_SESSION[&#x27;username&#x27;]}</span>&#x27;&quot;</span>;
+<span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&quot;location: csrf_get.php&quot;</span>);</code></pre></div>
+<p>把这条请求写进攻击者页面的自动提交表单，受害者一打开，资料就被改了。</p>
+<p><img src="../assets/img/lab/pika-csrf-profile.png" alt=""></p>
+<p>改法：每个表单带一次性 token 并在服务端校验，敏感操作再要求输一次密码。</p>
+<p>6、SQL 注入。id 参数没有引号包裹，也没有过滤，直接拼进语句。</p>
+<div class="code" data-lang="PHP" data-lines="4">
+<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">4 行</span></div>
+<pre><code class="hljs language-php"><span class="hljs-comment">// vul/sqli/sqli_id.php</span>
+<span class="hljs-variable">$id</span> = <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;id&#x27;</span>];
+<span class="hljs-variable">$query</span> = <span class="hljs-string">&quot;select username,email from member where id=<span class="hljs-subst">$id</span>&quot;</span>;
+<span class="hljs-comment">// 上面几行原本写好的参数化版本被注释掉了</span></code></pre></div>
+<p>先测 1，再测 1 union select username,password from users。原查询返回两列，union 也凑两列，账号和口令哈希一起出来。</p>
+<p><img src="../assets/img/lab/pika-sqli-union.png" alt=""></p>
+<p>分析：e10adc3949ba59abbe56e057f20f883e 是 123456 的 MD5，反查就出明文。哈希不加盐，等于明文。</p>
+<p>改法：把注释里那段预处理语句放回来。</p>
+<p>7、命令执行。ping 页把 IP 直接接在 shell_exec 后面。</p>
+<div class="code" data-lang="PHP" data-lines="1">
+<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-php"><span class="hljs-variable">$result</span> .= <span class="hljs-title function_ invoke__">shell_exec</span>(<span class="hljs-string">&#x27;ping &#x27;</span> . <span class="hljs-variable">$ip</span>);   <span class="hljs-comment">// Windows 分支</span></code></pre></div>
+<p>提交 127.0.0.1 &amp; whoami，ping 结果后面就多一行账号。</p>
 <p><img src="../assets/img/lab/pika-rce-whoami.png" alt=""></p>
-<p>修复不靠过滤 <code>&amp;</code>，而是别经过 shell：用 <code>escapeshellarg($ip)</code> 并把参数交给 <code>proc_open</code> 的数组形式，或者干脆用 socket 自己发 ICMP。</p>
-<h2 id="六文件包含">六、文件包含<a class="h-anchor" href="#六文件包含" aria-label="复制这一节的链接" data-anchor="六文件包含"></a></h2>
-<p><code>title</code> 参数直接进 <code>require</code>。</p>
+<p>改法：用 escapeshellarg 处理参数，或者干脆不经 shell，用 socket 自己发 ICMP。</p>
+<p>8、文件包含。title 参数直接进 require。</p>
 <div class="code" data-lang="PHP" data-lines="2">
 <div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">2 行</span></div>
 <pre><code class="hljs language-php"><span class="hljs-variable">$filename</span> = <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;title&#x27;</span>];
-<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;soup/<span class="hljs-subst">$filename</span>&quot;</span>;   <span class="hljs-comment">// 传什么包含什么</span></code></pre></div>
-<p><code>title=../../../../Windows/win.ini</code> 就能把系统文件读出来。</p>
+<span class="hljs-keyword">require</span> <span class="hljs-string">&quot;soup/<span class="hljs-subst">$filename</span>&quot;</span>;</code></pre></div>
+<p>传 title=../../../../Windows/win.ini，系统文件就出来了。</p>
 <p><img src="../assets/img/lab/pika-lfi-winini.png" alt=""></p>
-<p>修复用白名单，只允许几个固定文件名：</p>
-<div class="code" data-lang="PHP" data-lines="1">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-keyword">if</span> (!<span class="hljs-title function_ invoke__">in_array</span>(<span class="hljs-variable">$filename</span>, [<span class="hljs-string">&#x27;truman.php&#x27;</span>, <span class="hljs-string">&#x27;pikachu.php&#x27;</span>], <span class="hljs-literal">true</span>)) { <span class="hljs-keyword">exit</span>; }</code></pre></div>
-<h2 id="七文件上传">七、文件上传<a class="h-anchor" href="#七文件上传" aria-label="复制这一节的链接" data-anchor="七文件上传"></a></h2>
-<p>前端只校验 <code>Content-Type</code>，服务端按原名落盘。</p>
+<p>改法：白名单，只放行几个固定文件名。</p>
+<p>9、文件上传。前端只看 Content-Type，服务端按原文件名落盘。</p>
 <div class="code" data-lang="PHP" data-lines="1">
 <div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-php"><span class="hljs-keyword">if</span> (!<span class="hljs-title function_ invoke__">move_uploaded_file</span>(<span class="hljs-variable">$_FILES</span>[<span class="hljs-variable">$key</span>][<span class="hljs-string">&#x27;tmp_name&#x27;</span>], <span class="hljs-variable">$save_path</span> . <span class="hljs-variable">$_FILES</span>[<span class="hljs-variable">$key</span>][<span class="hljs-string">&#x27;name&#x27;</span>])) {</code></pre></div>
-<p>抓包把 <code>image/jpeg</code> 换成 <code>image/jpeg</code>（本来就对），把文件名改成 <code>shell.php</code> 就过了。</p>
+<p>把文件名改成 shell.php 传上去，访问对应路径就执行。</p>
 <p><img src="../assets/img/lab/pika-upload-shell.png" alt=""></p>
-<p>服务端改三件事：白名单扩展名、随机重命名、上传目录禁止解析 PHP。</p>
-<h2 id="八xxe">八、XXE<a class="h-anchor" href="#八xxe" aria-label="复制这一节的链接" data-anchor="八xxe"></a></h2>
-<p><code>simplexml_load_string</code> 带了 <code>LIBXML_NOENT</code>，外部实体被展开。</p>
+<p>改法：扩展名白名单、随机重命名、上传目录禁止解析 PHP。</p>
+<p>10、XXE。simplexml_load_string 带了 LIBXML_NOENT，外部实体被展开。</p>
 <div class="code" data-lang="PHP" data-lines="1">
 <div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-php"><span class="hljs-variable">$data</span> = @<span class="hljs-title function_ invoke__">simplexml_load_string</span>(<span class="hljs-variable">$xml</span>, <span class="hljs-string">&#x27;SimpleXMLElement&#x27;</span>, LIBXML_NOENT);</code></pre></div>
-<div class="code" data-lang="XML" data-lines="2">
-<div class="code__bar"><span class="code__lang">XML</span><span class="code__lines">2 行</span></div>
+<p>请求体：</p>
+<div class="code" data-lang="XML" data-lines="3">
+<div class="code__bar"><span class="code__lang">XML</span><span class="code__lines">3 行</span></div>
 <pre><code class="hljs language-xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span>?&gt;</span>
-<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">ANY</span> [ <span class="hljs-meta">&lt;!ENTITY f <span class="hljs-keyword">SYSTEM</span> <span class="hljs-string">&quot;file:///C:/Windows/win.ini&quot;</span>&gt;</span> ]&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">x</span>&gt;</span><span class="hljs-symbol">&amp;f;</span><span class="hljs-tag">&lt;/<span class="hljs-name">x</span>&gt;</span></code></pre></div>
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">ANY</span> [ <span class="hljs-meta">&lt;!ENTITY f <span class="hljs-keyword">SYSTEM</span> <span class="hljs-string">&quot;file:///C:/Windows/win.ini&quot;</span>&gt;</span> ]&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">x</span>&gt;</span><span class="hljs-symbol">&amp;f;</span><span class="hljs-tag">&lt;/<span class="hljs-name">x</span>&gt;</span></code></pre></div>
 <p><img src="../assets/img/lab/pika-xxe-winini.png" alt=""></p>
-<p>修复在解析前调用 <code>libxml_disable_entity_loader(true)</code>（PHP 8 默认已安全），并禁用 DOCTYPE。</p>
-<h2 id="九反序列化">九、反序列化<a class="h-anchor" href="#九反序列化" aria-label="复制这一节的链接" data-anchor="九反序列化"></a></h2>
-<p><code>unserialize</code> 的结果被丢进 <code>eval</code> 一类的执行路径，序列化串里的内容就成了代码。</p>
-<div class="code" data-lang="CODE" data-lines="1">
-<div class="code__bar"><span class="code__lang">CODE</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs"><span class="hljs-attribute">O</span>:<span class="hljs-number">1</span>:<span class="hljs-string">&quot;S&quot;</span>:<span class="hljs-number">1</span>:{s:<span class="hljs-number">4</span>:<span class="hljs-string">&quot;test&quot;</span>;s:<span class="hljs-number">43</span>:<span class="hljs-string">&quot;&lt;script&gt;alert(&#x27;hacked by phantom&#x27;)&lt;/script&gt;&quot;</span>;}</code></pre></div>
-<p><code>s:</code> 后面的数字必须等于内容的实际字节数，对不上页面只会回一句「来点劲爆点儿的」。</p>
+<p>改法：解析前调 libxml_disable_entity_loader(true)，PHP 8 以后默认已经安全。</p>
+<p>11、反序列化。unserialize 的结果被带进执行路径，序列化串里写的东西就成了代码。</p>
+<div class="code" data-lang="TEXT" data-lines="1">
+<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-text">O:1:&quot;S&quot;:1:{s:4:&quot;test&quot;;s:43:&quot;&lt;script&gt;alert(&#x27;hacked by phantom&#x27;)&lt;/script&gt;&quot;;}</code></pre></div>
 <p><img src="../assets/img/lab/pika-unserialize.png" alt=""></p>
-<p>修复：不要反序列化用户输入。真要传对象就用 JSON，并且只在白名单类里 <code>unserialize([&#39;allowed_classes&#39; =&gt; [...]])</code>。</p>
-<h2 id="十越权">十、越权<a class="h-anchor" href="#十越权" aria-label="复制这一节的链接" data-anchor="十越权"></a></h2>
-<p>个人信息页从参数里取用户名查询，不看当前会话是谁。</p>
-<div class="code" data-lang="PHP" data-lines="2">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">2 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-variable">$username</span> = <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;username&#x27;</span>];   <span class="hljs-comment">// 身份来自参数而非 session</span>
-<span class="hljs-variable">$query</span> = <span class="hljs-string">&quot;select * from member where username=&#x27;<span class="hljs-subst">$username</span>&#x27;&quot;</span>;</code></pre></div>
-<p>用自己的账号登录，把 <code>username</code> 改成同事的，就能看别人的手机和住址。修复是查询条件绑定 <code>$_SESSION[&#39;username&#39;]</code>，参数只用来选展示字段。</p>
-<h2 id="十一ssrf">十一、SSRF<a class="h-anchor" href="#十一ssrf" aria-label="复制这一节的链接" data-anchor="十一ssrf"></a></h2>
-<p><code>curl</code> 页把用户给的 URL 原样请求。</p>
-<div class="code" data-lang="PHP" data-lines="3">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">3 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-title function_ invoke__">curl_setopt</span>(<span class="hljs-variable">$CH</span>, CURLOPT_HEADER, <span class="hljs-literal">FALSE</span>);
-<span class="hljs-title function_ invoke__">curl_setopt</span>(<span class="hljs-variable">$CH</span>, CURLOPT_SSL_VERIFYPEER, <span class="hljs-literal">FALSE</span>);
-<span class="hljs-variable">$RES</span> = <span class="hljs-title function_ invoke__">curl_exec</span>(<span class="hljs-variable">$CH</span>);</code></pre></div>
-<p>内网 <code>127.0.0.1:8081</code> 上放了个不对外开放的页面，交给靶场去请求就拿到了内容。修复是协议白名单 + 解析后的 IP 不允许落在内网段。</p>
-<h2 id="十二csrf">十二、CSRF<a class="h-anchor" href="#十二csrf" aria-label="复制这一节的链接" data-anchor="十二csrf"></a></h2>
-<p>改资料的接口没有 token，浏览器带着 Cookie 就认。</p>
-<div class="code" data-lang="PHP" data-lines="1">
-<div class="code__bar"><span class="code__lang">PHP</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs language-php"><span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&quot;location: csrf_get.php&quot;</span>);   <span class="hljs-comment">// 改完直接跳转，没有任何校验</span></code></pre></div>
-<p>写一个自动提交的表单放在攻击者页面，受害者一打开，邮箱就被改了。</p>
-<p><img src="../assets/img/lab/pika-csrf-profile.png" alt=""></p>
-<p>修复是给每个表单加一次性 token，并且校验 <code>Referer</code>；敏感操作再要求输一次密码。</p>
-<h2 id="练完的结论">练完的结论<a class="h-anchor" href="#练完的结论" aria-label="复制这一节的链接" data-anchor="练完的结论"></a></h2>
-<p>十二个页面，坏代码几乎都是同一个形状：把外部输入当成了程序的一部分。SQL 拼字符串、HTML 不转义、<code>require</code> 跟参数、<code>shell_exec</code> 跟参数、<code>unserialize</code> 用户数据——换汤不换药。</p>
-<p>所以写代码时只有一句话要记：<strong>用户输入永远是字符串，不是代码</strong>。落到手上就是三件事——SQL 用预处理、输出先转义、路径和命令用白名单。</p>
+<p>分析：s: 后面那个数字必须等于内容的实际字节数，对不上页面只回一句「来点劲爆点儿的」，这处最容易卡住。</p>
+<p>改法：不反序列化用户输入，要传结构就用 JSON。</p>
+<p>12、越权。个人信息页从参数取用户名查询，不看当前会话是谁。用自己的账号登录，把 username 换成别人的，就能看到别人的手机号和地址。改法是把查询条件绑到 $_SESSION[&#39;username&#39;]，参数只用来选展示字段。</p>
+<p>13、SSRF。curl 页把用户给的 URL 原样请求。内网 127.0.0.1:8081 上放了个不对外开放的页面，交给靶场去取就拿到了内容。改法是协议白名单，解析出来的 IP 不允许落在内网段。</p>
+<h2 id="实验小结">实验小结<a class="h-anchor" href="#实验小结" aria-label="复制这一节的链接" data-anchor="实验小结"></a></h2>
+<p>十二个页面过下来，坏代码几乎都是同一个形状，外部输入被当成了程序的一部分。SQL 拼字符串、HTML 不转义、require 跟参数、shell_exec 跟参数、unserialize 用户数据，换汤不换药。</p>
+<p>落到写代码上就三件事：SQL 用预处理，输出先转义，路径和命令走白名单。这三条都不难，难的是每个入口都记得做。皮卡丘把源码贴在旁边，就是为了让人把这三件事看成本能。</p>
 </div>
-      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#一暴力破解" data-t="一暴力破解">一、暴力破解</a></li><li class="lv2"><a href="#二反射型-xss" data-t="二反射型-xss">二、反射型 XSS</a></li><li class="lv2"><a href="#三存储型-xss" data-t="三存储型-xss">三、存储型 XSS</a></li><li class="lv2"><a href="#四sql-注入" data-t="四sql-注入">四、SQL 注入</a></li><li class="lv2"><a href="#五命令执行" data-t="五命令执行">五、命令执行</a></li><li class="lv2"><a href="#六文件包含" data-t="六文件包含">六、文件包含</a></li><li class="lv2"><a href="#七文件上传" data-t="七文件上传">七、文件上传</a></li><li class="lv2"><a href="#八xxe" data-t="八xxe">八、XXE</a></li><li class="lv2"><a href="#九反序列化" data-t="九反序列化">九、反序列化</a></li><li class="lv2"><a href="#十越权" data-t="十越权">十、越权</a></li><li class="lv2"><a href="#十一ssrf" data-t="十一ssrf">十一、SSRF</a></li><li class="lv2"><a href="#十二csrf" data-t="十二csrf">十二、CSRF</a></li><li class="lv2"><a href="#练完的结论" data-t="练完的结论">练完的结论</a></li></ul></aside>
+      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#实施细节" data-t="实施细节">实施细节</a></li><li class="lv2"><a href="#实验小结" data-t="实验小结">实验小结</a></li></ul></aside>
     </div>
   </article>
 

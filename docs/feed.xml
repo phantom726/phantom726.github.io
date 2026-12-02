@@ -5,19 +5,20 @@
   <link>https://phantom726.github.io/</link>
   <description>CTF / 渗透测试 / 靶场搭建 / 逆向 技术笔记</description>
   <language>zh-CN</language>
-  <lastBuildDate>Wed, 02 Dec 2026 13:45:36 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 15:12:43 GMT</lastBuildDate>
   <atom:link href="https://phantom726.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍</title>
       <link>https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>Metasploit</category>
       <category>MySQL</category>
       <category>弱口令</category>
       <category>Metasploitable2</category>
-      <description>课本第 7 章 7.4 讲的是「使用 Metasploit 对应用程序的攻击」。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。</description>
+      <description>课本第 7 章 7.4 讲的是使用 Metasploit 对应用程序的攻击。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -25,25 +26,27 @@
       <link>https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>vsftpd</category>
       <category>后门</category>
       <category>CVE-2011-2523</category>
       <category>Metasploitable2</category>
-      <description>用户名里带一个笑脸就能拿到 root，听起来像段子，但这是 2011 年真实发生过的事。Metasploitable2 里正好留着这个版本，我把检测脚本和拿 shell 的过程都跑了一遍。</description>
+      <description>FTP 用户名里带一个笑脸就能拿到 root，听起来像段子，但这是 2011 年真实发生过的事。Metasploitable2 里正好留着这个版本，我把检测脚本和拿 shell 的过程跑了一遍。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
-      <title>ZoomEye 和子域名收集：先有一张资产地图，再谈打哪</title>
+      <title>ZoomEye 和子域名收集：先有一张资产地图</title>
       <link>https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>ZoomEye</category>
       <category>信息收集</category>
       <category>子域名</category>
       <category>空间测绘</category>
-      <description>空间测绘工具的价值不是「找到漏洞」，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress 站点，再用一条 API 把学校的子域名捞了一遍，最后看这些数据能推出什么。</description>
+      <description>空间测绘的价值不是直接找漏洞，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress，再用一个被动 DNS 接口把学校的子域名捞了一遍。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -51,11 +54,12 @@
       <link>https://phantom726.github.io/posts/2026-11-27-curl-basics.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-27-curl-basics.html</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>curl</category>
       <category>HTTP</category>
       <category>命令行</category>
-      <description>curl 参数有几百个，实际用到的没几个。这篇只留我平时真的会敲的那几条，每条都有跑出来的结果，方便下次直接抄。</description>
+      <description>curl 的参数两屏都放不下，真正常用的就那几条。这篇按顺序记一遍我当时敲的命令和原样输出，下次直接抄。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -63,26 +67,28 @@
       <link>https://phantom726.github.io/posts/2026-11-26-webshell-antsword.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-26-webshell-antsword.html</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>一句话木马</category>
       <category>蚁剑</category>
       <category>文件上传</category>
       <category>后渗透</category>
-      <description>文件上传能打通只是第一步，真正好用的是把上传点换成一句话木马，再用蚁剑接上去。这篇记一遍完整流程，顺便说清楚它为什么能工作、以及防守方该堵哪里。</description>
+      <description>上传点打通只是第一步，把 payload 换成一句话木马再用蚁剑接上去，才算真正拿到这个目录的读写和执行。这篇记一遍完整流程，也说清楚它为什么防不住。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
-      <title>皮卡丘靶场：十二个漏洞的成因、复现和改法</title>
+      <title>皮卡丘靶场通关记录：十二个页面，十二行坏代码</title>
       <link>https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>皮卡丘</category>
       <category>Web安全</category>
       <category>SQL注入</category>
       <category>XSS</category>
       <category>文件上传</category>
-      <description>皮卡丘把常见的 Web 漏洞各做了一个页面，每个页面都留着可以照抄的坏代码。练完一轮我的感受是：漏洞几乎都出在同一件事上——把用户输入当成了代码或者 SQL 的一部分。</description>
+      <description>皮卡丘把常见 Web 漏洞各做了一个页面，页面右边就贴着源码。练完一轮的结论是漏洞几乎都出在同一件事上，把用户输入当成了代码或者 SQL 的一部分。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
