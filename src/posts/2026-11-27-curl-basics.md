@@ -1,7 +1,7 @@
 ---
 title: curl 常用姿势：我平时真会敲的那几条
 date: 2026-11-27
-updated: 2026-12-02
+updated: 2026-12-05
 category: 渗透测试
 tags: [curl, HTTP, 命令行]
 excerpt: curl 的参数两屏都放不下，真正常用的就那几条。这篇按顺序记一遍我当时敲的命令和原样输出，下次直接抄。
@@ -16,10 +16,10 @@ excerpt: curl 的参数两屏都放不下，真正常用的就那几条。这篇
 ## 实施细节
 
 
-1、只看响应头。加 -I 发的是 HEAD 请求，只要头部不要正文。
+1、只看响应头。curl 是命令行下的 HTTP 请求工具，加 -I 发 HEAD 请求，只要响应头不要正文。在 Windows 物理机 PowerShell 中执行：
 
-```bash
-curl -I https://www.guet.edu.cn
+```powershell
+curl.exe -I https://www.guet.edu.cn
 ```
 
 输出：
@@ -27,26 +27,23 @@ curl -I https://www.guet.edu.cn
 ```text
 HTTP/1.1 403 Forbidden
 Server: none
-Date: Wed, 02 Dec 2026 10:23:38 GMT
+Date: Sat, 05 Dec 2026 07:10:47 GMT
 Content-Type: text/html
 Connection: keep-alive
 ```
 
-分析：这里返回 403 是个典型情况，不少 WAF 直接拒绝 HEAD。看到 403 别以为站点挂了，换成 GET 再看一眼。
+分析：这里返回 403 是常见现象，不少 WAF 会直接拦截 HEAD 请求。看到 403 先别判断站点挂了，换成 GET 再测一次。
 
-2、存成文件，同时把状态码和耗时打出来。
+2、测状态码、响应体积与耗时，并跟随跳转验证最终落点。-o NUL 表示丢弃正文不存盘，-w 按指定模板打印统计，-L 自动跟随 3xx 跳转。
 
-```bash
-curl -o page.html -w "code=%{http_code} size=%{size_download} time=%{time_total}s\n" https://www.guet.edu.cn
+```powershell
+curl.exe -s -o NUL -w "code=%{http_code} size=%{size_download} time=%{time_total}s\n" https://www.guet.edu.cn
+curl.exe -s -L -o NUL -w "redirect=%{http_code} -> %{url_effective}\n" http://www.guet.edu.cn
 ```
 
-输出：
+![](../assets/img/lab/curl-demo.png)
 
-```text
-code=200 size=159616 time=0.057534s
-```
-
-分析：-o 存盘，-w 按格式打统计。%{http_code} 看结果，%{size_download} 看返回了多少字节，%{time_total} 看总耗时。批量测活的时候这三样比正文有用。只要状态码不存盘就写 -o NUL。
+分析：把 -I、-w 和 -L 三条放在同一个 PowerShell 窗口实测，可以看到 HEAD 被挡返回 403，GET 正常返回 200（约 161KB、耗时 0.065s），访问 http 会自动跳转到 `https://www.guet.edu.cn/`。批量测活时这几个统计字段比完整 HTML 更直观。
 
 3、发 POST 表单。拿本机皮卡丘的注入页试。
 
@@ -76,63 +73,49 @@ ua-sent code=200
 
 分析：抓包看到目标校验了某个头，用这条最快复现。-H 可以叠多个，X-Forwarded-For、Referer、Cookie 都是这么塞的。
 
-5、跟随跳转，并看最后落到哪。
+5、测活只看状态码。
 
-```bash
-curl -L -o NUL -w "redirect=%{http_code} -> %{url_effective}\n" http://www.guet.edu.cn
+```powershell
+curl.exe -s -o NUL -w "%{http_code}\n" https://www.guet.edu.cn
 ```
 
-输出：
+6、忽略证书校验错误。遇到自签证书的内网靶机，不加 -k 会直接报错退出。
 
-```text
-redirect=200 -> https://www.guet.edu.cn/
+```powershell
+curl.exe -k https://192.168.110.128/
 ```
 
-分析：-L 自动跟 3xx，%{url_effective} 是最后一跳的地址。http 跳 https 的站很多，不加 -L 只会拿到一个 301 和空正文，然后误判成没内容。
+7、带 Cookie 复现登录态。打 DVWA 这类带安全等级的靶场必用。
 
-6、测活只看码。
-
-```bash
-curl -s -o NUL -w "%{http_code}\n" https://www.guet.edu.cn
+```powershell
+curl.exe -b "PHPSESSID=xxx; security=low" http://192.168.110.129/dvwa/vulnerabilities/sqli/
 ```
 
-7、忽略证书错误。遇到自签证书的站，不加 -k 直接报错退出。
+8、把登录后的 Cookie 存进文件，后续请求直接复用。
 
-```bash
-curl -k https://192.168.110.128/
+```powershell
+curl.exe -c cookie.txt -d "username=admin&password=password" http://192.168.110.129/dvwa/login.php
 ```
 
-8、带 Cookie 复现登录态。打 DVWA 这类要安全级别的靶场必用。
+9、模拟表单上传文件并指定 MIME 类型。
 
-```bash
-curl -b "PHPSESSID=xxx; security=low" http://192.168.110.129/dvwa/vulnerabilities/sqli/
+```powershell
+curl.exe -F "uploadfile=@shell.php;type=image/jpeg" http://127.0.0.1:8080/vul/unsafeupload/clientcheck.php
 ```
 
-9、存 Cookie，登录一次之后后面都带着。
+10、提交 JSON 数据。-d 默认把 Content-Type 设成表单格式，发 JSON 时要手动用 -H 覆盖。
 
-```bash
-curl -c cookie.txt -d "username=admin&password=password" http://192.168.110.129/dvwa/login.php
+```powershell
+curl.exe -H "Content-Type: application/json" -d "{\"a\":1}" http://127.0.0.1:8080/api
 ```
 
-10、上传文件，顺便伪造类型。
+11、从正文里过滤关键字。Windows 物理机没有 grep，管道接 findstr 或 Select-String 即可。
 
-```bash
-curl -F "file=@shell.php;type=image/jpeg" http://127.0.0.1:8080/vul/unsafeupload/clientcheck.php
+```powershell
+curl.exe -s http://127.0.0.1:8080/vul/sqli/sqli_id.php | findstr /i "notice"
 ```
 
-11、提交 JSON。注意 -d 会自动把 Content-Type 改成表单格式，要发 JSON 必须自己用 -H 覆盖。
-
-```bash
-curl -H "Content-Type: application/json" -d "{\"a\":1}" http://127.0.0.1:8080/api
-```
-
-12、从正文里筛东西。Windows 上管道接 findstr 或者 Select-String，没有 grep。
-
-```bash
-curl -s http://127.0.0.1:8080/vul/sqli/sqli_id.php | findstr /i "notice"
-```
-
-13、两个容易踩的坑。第一，PowerShell 里 -d '{"a":1}' 会被拆掉，写成 -d '{\"a\":1}'，或者用 --data-binary "@body.json" 从文件读，批量测试时后者更省心。第二，Windows 的 curl 是内置的 System32 版本，个别参数和老版本不一样，报错先 curl -V 看一眼版本。
+12、两个实操细节。第一，PowerShell 里传 JSON 双引号容易被拆掉，可以转义双引号，或者直接用 --data-binary "@body.json" 从文件读。第二，PowerShell 里裸敲 curl 有时会调到 Invoke-WebRequest 别名，统一写 curl.exe 就能稳稳调到系统自带的 curl 8.x。
 
 ## 实验小结
 

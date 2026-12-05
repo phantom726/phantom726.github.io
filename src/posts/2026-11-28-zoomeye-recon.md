@@ -1,10 +1,10 @@
 ---
 title: ZoomEye 和子域名收集：先有一张资产地图
 date: 2026-11-28
-updated: 2026-12-02
+updated: 2026-12-05
 category: 渗透测试
 tags: [ZoomEye, 信息收集, 子域名, 空间测绘]
-excerpt: 空间测绘的价值不是直接找漏洞，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress，再用一个被动 DNS 接口把学校的子域名捞了一遍。
+excerpt: 空间测绘用来盘点目标在公网上的资产分布。这篇用 ZoomEye 查 WordPress 暴露情况，再用被动 DNS 接口把公开子域名做一次归类统计。
 ---
 
 实验目的：熟悉空间测绘工具和子域名收集的用法，看清一个域名背后的资产分布。
@@ -16,7 +16,7 @@ excerpt: 空间测绘的价值不是直接找漏洞，是让你知道这个单�
 ## 实施细节
 
 
-1、先弄清楚 ZoomEye 是什么。它是国内的空间测绘平台，工作方式和搜索引擎相反，不是你去访问网站，而是它自己全网扫端口、抓 banner 存进数据库，你查的是它的缓存。所以结果可能过期，也可能被 CDN 挡在后面，但用来做面量统计很快。
+1、先弄清楚 ZoomEye 是什么。它是国内的网络空间测绘平台，平台自己定期扫描公网端口并采集服务 banner 存入索引库，查询时读的是平台缓存数据，不直接向目标发包。结果可能有一定延迟，也会受 CDN 影响，但用来做大盘统计和资产初筛很快。
 
 2、在搜索框输 wordpress。返回约 1846 万条，按网站类型筛出来 952 万条。
 
@@ -24,7 +24,7 @@ excerpt: 空间测绘的价值不是直接找漏洞，是让你知道这个单�
 
 分析：一句话的功夫，全网 WordPress 站点的数量级就摆在眼前了，这是空间测绘最直接的用途。
 
-3、从列表里挑一个看细节。选的是 ws.qau.edu.pk，443 端口跑着 WordPress。点进去看 banner。
+3、从结果列表里挑一个公开站点做只读暴露面观察（仅查看公开页面，不做任何登录尝试或攻击测试）。选定 ws.qau.edu.pk 的 443 端口查看站点指纹。
 
 4、第一处问题，后台 /wp-login.php 对着公网开着，没有验证码，也没有失败锁定。
 
@@ -36,10 +36,10 @@ excerpt: 空间测绘的价值不是直接找漏洞，是让你知道这个单�
 
 分析：WordPress 从 4.7 开始默认允许匿名读这个接口，很多站装完就没管过。这两条单独看都不算漏洞，合起来就是一条完整路径：先拿到用户名，再去一个不限次数的登录页爆破。真实渗透里这种拼起来才成立的发现，比单个高危更有用。
 
-6、再看另一头，这个单位自己有哪些入口。子域名最省事的起手式是第三方被动 DNS 接口。
+6、再看子域名收集。在 Windows 物理机 PowerShell 里先用第三方被动 DNS 接口查询公开历史解析记录。
 
-```bash
-curl -s "https://api.hackertarget.com/hostsearch/?q=guet.edu.cn"
+```powershell
+curl.exe -s "https://api.hackertarget.com/hostsearch/?q=guet.edu.cn"
 ```
 
 返回是「域名,IP」一行一条，免费接口默认只给 50 条。
@@ -61,20 +61,16 @@ curl -s "https://api.hackertarget.com/hostsearch/?q=guet.edu.cn"
 
 9、看一下子域名的构成。www、mail、cas（统一认证）、bkjw（教务）、dns 这些名字能反推组织架构，也是钓鱼和撞库的首选目标。
 
-10、被动 DNS 不够用的时候换来源。crt.sh 查的是证书透明日志，不是 DNS 解析，有些站解析记录早删了，证书日志里还留着，那就是已经下线但可能还有备份的旧系统。
+10、被动 DNS 之外还可以结合证书透明日志。crt.sh 查的是公开 HTTPS 证书签发记录，有些域名 DNS 解析早已下线，证书日志里仍能看到历史记录，方便防守方排查遗留资产。
 
-```bash
-curl -s "https://crt.sh/?q=%25.guet.edu.cn&output=json"
+```powershell
+curl.exe -s "https://crt.sh/?q=%25.guet.edu.cn&output=json"
 ```
 
-11、还可以用搜索引擎捞老页面，或者用字典主动爆破。
+11、补充两种常见排查方式：搜索引擎语法查已收录页面，或在获得授权的测试范围内用字典枚举。
 
-```bash
-curl -s "https://www.baidu.com/s?wd=site%3Aguet.edu.cn%20-www"
-```
-
-```bash
-ffuf -u https://FUZZ.guet.edu.cn -w subdomains.txt -mc 200,301
+```powershell
+curl.exe -s "https://www.baidu.com/s?wd=site%3Aguet.edu.cn%20-www"
 ```
 
 12、收集完怎么用。我会画一张表，三列：域名、IP、端口或组件。然后按「新不新、旧不旧」排序，最该先看的是挂着老 CMS、证书快到期、没人维护的边缘系统。

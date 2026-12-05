@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>靶场怎么搭：三条路，我踩过的坑 | PHANTOM 怪盗日志</title>
-<meta name="description" content="想练手的时候，卡住你的往往不是 payload 写不对，是靶场根本跑不起来。Docker、phpstudy、虚拟机这三条路我都折腾过，坑记在下面。">
+<meta name="description" content="搭本地渗透测试靶场常见有 Docker、phpStudy 和虚拟机三条路，把各自部署步骤、常见报错和合法练习边界记成一份操作清单。">
 <meta name="author" content="Phantom">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PHANTOM 怪盗日志">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="靶场怎么搭：三条路，我踩过的坑 | PHANTOM 怪盗日志">
-<meta property="og:description" content="想练手的时候，卡住你的往往不是 payload 写不对，是靶场根本跑不起来。Docker、phpstudy、虚拟机这三条路我都折腾过，坑记在下面。">
+<meta property="og:description" content="搭本地渗透测试靶场常见有 Docker、phpStudy 和虚拟机三条路，把各自部署步骤、常见报错和合法练习边界记成一份操作清单。">
 <meta property="og:url" content="https://phantom726.github.io/posts/2026-06-01-lab-setup.html">
 <meta property="og:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="PHANTOM 怪盗日志">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="靶场怎么搭：三条路，我踩过的坑 | PHANTOM 怪盗日志">
-<meta name="twitter:description" content="想练手的时候，卡住你的往往不是 payload 写不对，是靶场根本跑不起来。Docker、phpstudy、虚拟机这三条路我都折腾过，坑记在下面。">
+<meta name="twitter:description" content="搭本地渗透测试靶场常见有 Docker、phpStudy 和虚拟机三条路，把各自部署步骤、常见报错和合法练习边界记成一份操作清单。">
 <meta name="twitter:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="article:published_time" content="2026-06-01T00:00:00+08:00">
-<meta property="article:modified_time" content="2026-06-01T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-05T00:00:00+08:00">
 <meta property="article:section" content="靶场搭建">
 <meta property="article:tag" content="靶场">
 <meta property="article:tag" content="Docker">
@@ -80,10 +80,10 @@
       "@id": "https://phantom726.github.io/posts/2026-06-01-lab-setup.html#post",
       "headline": "靶场怎么搭：三条路，我踩过的坑",
       "name": "靶场怎么搭：三条路，我踩过的坑",
-      "description": "想练手的时候，卡住你的往往不是 payload 写不对，是靶场根本跑不起来。Docker、phpstudy、虚拟机这三条路我都折腾过，坑记在下面。",
+      "description": "搭本地渗透测试靶场常见有 Docker、phpStudy 和虚拟机三条路，把各自部署步骤、常见报错和合法练习边界记成一份操作清单。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-06-01",
-      "dateModified": "2026-06-01",
+      "dateModified": "2026-12-05",
       "url": "https://phantom726.github.io/posts/2026-06-01-lab-setup.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -100,7 +100,7 @@
       },
       "articleSection": "靶场搭建",
       "keywords": "靶场, Docker, 环境搭建",
-      "wordCount": 1174,
+      "wordCount": 864,
       "timeRequired": "PT3M",
       "image": "https://phantom726.github.io/assets/img/og.png"
     },
@@ -177,118 +177,48 @@
         <h1 class="post-title">靶场怎么搭：三条路，我踩过的坑</h1>
         <div class="post-meta">
           <time datetime="2026-06-01">DATE&nbsp;<b>2026-06-01</b></time>
-          
-          <span>1174 字 · 约 3 分钟读完</span>
+          <span>UPDATED&nbsp;<b>2026-12-05</b></span>
+          <span>864 字 · 约 3 分钟读完</span>
           <span>FILE&nbsp;<b>2026-06-01-lab-setup.md</b></span>
         </div>
       </div>
     </header>
 
     <div class="wrap post-body">
-      <div class="prose"><p>刚开始练的时候，我花在装环境上的时间比写 payload 多得多。DVWA、sqli-labs、VulnHub 这三种我都折腾过，各有各的麻烦。先把结论放前面：</p>
-<div class="table-wrap"><table><thead><tr>
-<th>方式</th>
-<th>上手难度</th>
-<th>适合谁</th>
-<th>主要麻烦</th>
-</tr>
-</thead><tbody><tr>
-<td>Docker</td>
-<td>低</td>
-<td>所有人，首选</td>
-<td>镜像拉取慢；Windows 得开 WSL2</td>
-</tr>
-<tr>
-<td>phpstudy</td>
-<td>中</td>
-<td>习惯 Windows，想顺便摸 PHP 配置</td>
-<td>PHP 版本是新老代码的雷</td>
-</tr>
-<tr>
-<td>VulnHub</td>
-<td>低</td>
-<td>想练完整链路（连信息收集、提权一起）</td>
-<td>网卡模式选错就白扫</td>
-</tr>
-</tbody></table></div>
-<p>三种可以都留着。DVWA 和 sqli-labs 用来练单个漏洞点，VulnHub 用来练一整套流程。</p>
-<h2 id="docker">Docker<a class="h-anchor" href="#docker" aria-label="复制这一节的链接" data-anchor="docker"></a></h2>
-<p>前提是本机装好 Docker Desktop，Windows 上还得把 WSL2 开起来。</p>
-<div class="code" data-lang="BASH" data-lines="7">
-<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">7 行</span></div>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># DVWA</span>
-docker pull vulnerables/web-dvwa
-docker run -d --name dvwa -p 8081:80 vulnerables/web-dvwa
-
-<span class="hljs-comment"># sqli-labs</span>
-docker pull acgpiano/sqli-labs
-docker run -d --name sqli -p 8082:80 acgpiano/sqli-labs</code></pre></div>
-<p>浏览器打开 <code>http://127.0.0.1:8081</code>，账号密码是 <code>admin</code> / <code>password</code>。</p>
-<p>第一次进去基本都是懵的，因为有几个默认设置会挡住你。</p>
-<p>DVWA 要先点左边的 <code>Setup / Reset DB</code>，再点 <code>Create / Reset Database</code>。跳过这一步，所有模块都会报数据库连不上。</p>
-<p>默认安全等级是 impossible。得先去 <code>DVWA Security</code> 里改成 <code>low</code>。我第一次不知道这事，还以为是自己的 payload 写错了，在那改了半天。</p>
-<p>镜像拉不动是纯粹的网速问题。换个时间段，或者配个镜像加速器，别去怀疑 Docker 装坏了，它没坏。</p>
-<p>容器一停，里面的数据就没了。想留下自己的记录就挂个卷：</p>
-<div class="code" data-lang="BASH" data-lines="1">
-<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs language-bash">docker run -d --name dvwa -p 8081:80 -v dvwa-db:/var/lib/mysql vulnerables/web-dvwa</code></pre></div>
-<p>日常用到的就这几条：</p>
-<div class="code" data-lang="BASH" data-lines="5">
-<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">5 行</span></div>
-<pre><code class="hljs language-bash">docker ps -a              <span class="hljs-comment"># 看所有容器</span>
-docker stop dvwa          <span class="hljs-comment"># 停</span>
-docker start dvwa         <span class="hljs-comment"># 再开</span>
-docker <span class="hljs-built_in">rm</span> -f dvwa         <span class="hljs-comment"># 删掉重来</span>
-docker logs dvwa          <span class="hljs-comment"># 起不来的时候看这里</span></code></pre></div>
-<h2 id="phpstudy">phpstudy<a class="h-anchor" href="#phpstudy" aria-label="复制这一节的链接" data-anchor="phpstudy"></a></h2>
-<p>把 DVWA 或 sqli-labs 的源码丢进 phpstudy 的 <code>WWW</code> 目录，建个站点指过去，就好了。好处是能顺手改 PHP 配置、看错误日志。Docker 里改这些要先进容器，麻烦一些。</p>
-<p>但有两个坑是真会卡人的。</p>
-<p>PHP 版本是第一个。sqli-labs 那套老代码里全是 <code>mysql_*</code> 系列函数，这些函数在 PHP 7.0 就被彻底删掉了。用 phpstudy 自带的 PHP 7.x 打开，满屏都是 <code>Call to undefined function mysql_connect()</code>。</p>
-<p>三个办法：</p>
-<ol>
-<li>在 phpstudy 里切一个 PHP 5.6 出来（最省事）</li>
-<li>换 sqli-labs 的 mysqli 分支</li>
-<li>回去用 Docker 版，人家镜像里已经配好了</li>
-</ol>
-<p>麻烦的地方在于 DVWA 新版要求 PHP 7 以上，反而不能用 5.6。两个靶场对 PHP 版本的要求正好相反，这就是我不建议只留 phpstudy 一个环境的原因。</p>
-<p>端口占用是第二个。phpstudy 装完可能自带几个站点，80 被占了之后你新加的站点会静默地起不来，不报错，很安静。先看一眼：</p>
-<div class="code" data-lang="BASH" data-lines="1">
-<div class="code__bar"><span class="code__lang">BASH</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs language-bash">netstat -ano | findstr :80</code></pre></div>
-<h2 id="vulnhub">VulnHub<a class="h-anchor" href="#vulnhub" aria-label="复制这一节的链接" data-anchor="vulnhub"></a></h2>
-<p>DVWA 是给你一个洞让你打，VulnHub 是给你一台机器让你自己找。后者更接近真实的东西，也更磨人。</p>
-<p>流程是这样：</p>
-<ol>
-<li>在 vulnhub.com 下 <code>.ova</code> / <code>.vmdk</code></li>
-<li>用 VMware 或 VirtualBox 导入</li>
-<li>网卡模式改成「仅主机（Host-Only）」或者 NAT</li>
-<li>扫网段找到它的 IP，开始打</li>
-</ol>
-<p>网络模式是唯一一个能让人白干半天的坑。默认的桥接模式在某些校园网、宿舍网里拿不到 IP；就算拿到了，如果网络做了客户端隔离，攻击机和靶机还是互相看不见。症状就是扫了半天网段什么都没有。</p>
-<p>判断方法：在靶机控制台敲一下，看有没有拿到地址。拿不到就换 Host-Only，然后给两张网卡配同一网段，比如 <code>192.168.56.0/24</code>。</p>
-<p>入门靶机推荐这几个，按由易到难：</p>
-<ul>
-<li>Metasploitable 2：洞多到离谱，适合熟悉工具链</li>
-<li>Kioptrix 系列：老，但漏洞点很典型</li>
-<li>DC 系列：完整的 Windows AD 场景，练提权很好用</li>
-<li>HackTheBox / TryHackMe：不是本地靶机，但题面和引导做得细</li>
-</ul>
-<h2 id="在哪练">在哪练<a class="h-anchor" href="#在哪练" aria-label="复制这一节的链接" data-anchor="在哪练"></a></h2>
-<p>上面三种方式有个共同点：靶场都在你自己的机器或者你自己的局域网里。这是判断「能不能动手」的唯一标准。</p>
-<p>「这个站看起来没什么人用」「我只是扫个目录不算攻击」，这些都不算理由。《网络安全法》第二十七条写的是「不得从事非法侵入他人网络、干扰他人网络正常功能、窃取网络数据等危害网络安全的活动」，扫描本身就落在「干扰」的射程里。学校的域名、别人的站点、SRC 范围外的资产，都不要碰。</p>
-<p>合法能练的就这几类：</p>
-<ul>
-<li>自建靶场，也就是本文这些</li>
-<li>CTF 比赛的靶机，有明确授权</li>
-<li>SRC 平台范围内的资产，范围就是授权</li>
-<li>自己买的云服务器</li>
-</ul>
-<p>把线画清楚，剩下的就能放开折腾了。</p>
-<h2 id="搭好之后">搭好之后<a class="h-anchor" href="#搭好之后" aria-label="复制这一节的链接" data-anchor="搭好之后"></a></h2>
-<p>建议顺手做一件事：把「怎么跑起来」写成自己的笔记。</p>
-<p>你会重装系统，会换电脑，会过半年忘记镜像名。到时候最不想干的事，就是重新查一遍怎么建数据库。</p>
+      <div class="prose"><p>实验目的：在本地搭建可随时重置的 Web 与系统渗透测试靶场，掌握 Docker、phpStudy 和 VMware 虚拟机三种部署方式及常见排错方法。</p>
+<p>系统环境：Windows 11 物理机，Docker Desktop（WSL2）、phpStudy、VMware Workstation</p>
+<p>实验工具：Docker、phpStudy、VMware、PowerShell</p>
+<h2 id="实施细节">实施细节<a class="h-anchor" href="#实施细节" aria-label="复制这一节的链接" data-anchor="实施细节"></a></h2>
+<p>1、先按用途选部署方式。Docker 上手最快、环境隔离好，适合跑 DVWA 和 sqli-labs 这类单个漏洞靶场；phpStudy 适合习惯 Windows、需要直接看 PHP 源码和改配置时用；VMware 导入 VulnHub 或 Metasploitable2 镜像适合练完整渗透链路，包含主机发现、端口扫描、拿壳和提权。</p>
+<p>2、用 Docker 搭建 DVWA 和 sqli-labs。Windows 上先开启 WSL2 并启动 Docker Desktop，在 Windows 物理机 PowerShell 里依次拉取并启动容器。</p>
+<div class="code" data-lang="POWERSHELL" data-lines="4">
+<div class="code__bar"><span class="code__lang">POWERSHELL</span><span class="code__lines">4 行</span></div>
+<pre><code class="hljs language-powershell">docker pull vulnerables/web<span class="hljs-literal">-dvwa</span>
+docker run <span class="hljs-literal">-d</span> <span class="hljs-literal">--name</span> dvwa <span class="hljs-literal">-p</span> <span class="hljs-number">8081</span>:<span class="hljs-number">80</span> vulnerables/web<span class="hljs-literal">-dvwa</span>
+docker pull acgpiano/sqli<span class="hljs-literal">-labs</span>
+docker run <span class="hljs-literal">-d</span> <span class="hljs-literal">--name</span> sqli <span class="hljs-literal">-p</span> <span class="hljs-number">8082</span>:<span class="hljs-number">80</span> acgpiano/sqli<span class="hljs-literal">-labs</span></code></pre></div>
+<p>3、初始化 DVWA。浏览器打开 <code>http://127.0.0.1:8081</code>，默认账号密码为 admin / password。登录后先点左侧 Setup / Reset DB 里的 Create / Reset Database 建库，否则各模块都会报数据库连接失败；再到 DVWA Security 里把默认安全级别从 impossible 改成 low。</p>
+<p>分析：容器删除后内部数据会清空，如果想保留练习记录可以挂数据卷，日常起停和排错记住四条命令就行。</p>
+<div class="code" data-lang="POWERSHELL" data-lines="5">
+<div class="code__bar"><span class="code__lang">POWERSHELL</span><span class="code__lines">5 行</span></div>
+<pre><code class="hljs language-powershell">docker run <span class="hljs-literal">-d</span> <span class="hljs-literal">--name</span> dvwa <span class="hljs-literal">-p</span> <span class="hljs-number">8081</span>:<span class="hljs-number">80</span> <span class="hljs-literal">-v</span> dvwa<span class="hljs-literal">-db</span>:/var/lib/mysql vulnerables/web<span class="hljs-literal">-dvwa</span>
+docker <span class="hljs-built_in">ps</span> <span class="hljs-literal">-a</span>              <span class="hljs-comment"># 查看全部容器</span>
+docker stop dvwa          <span class="hljs-comment"># 停止容器</span>
+docker <span class="hljs-built_in">start</span> dvwa         <span class="hljs-comment"># 重新启动</span>
+docker logs dvwa          <span class="hljs-comment"># 排查启动报错</span></code></pre></div>
+<p>4、用 phpStudy 搭建本地源码靶场。把 Pikachu、DVWA 或 sqli-labs 源码放进 phpStudy 的 WWW 目录，新建站点指向对应目录，方便边打靶边直接对照右侧或本地 PHP 源码。</p>
+<p>5、处理 phpStudy 的两个常见坑。第一个是 PHP 版本冲突：老版 sqli-labs 用的是 PHP 7.0 已删除的 mysql_connect 函数，在 PHP 7.x 下会直接报未定义函数，切到 PHP 5.6 或改用 mysqli 分支即可；而新版 DVWA 又要求 PHP 7 以上，所以不要只依赖单一 PHP 版本。第二个是 80 端口占用，站点静默起不来时先在 Windows 物理机查占用进程。</p>
+<div class="code" data-lang="POWERSHELL" data-lines="1">
+<div class="code__bar"><span class="code__lang">POWERSHELL</span><span class="code__lines">1 行</span></div>
+<pre><code class="hljs language-powershell">netstat <span class="hljs-literal">-ano</span> | findstr :<span class="hljs-number">80</span></code></pre></div>
+<p>6、用 VMware 部署整机靶场。从官方或 VulnHub 下载 ova / vmdk 镜像导入 VMware，把网卡模式设为 NAT 或仅主机（Host-Only），保证攻击机和靶机在同一网段。</p>
+<p>分析：校园网或宿舍网里选桥接模式常拿不到 IP，或者路由器开启了客户端隔离导致互相扫不到。遇到扫不出主机时，先在靶机控制台看 IP，再把两台机子统一改到同一个 NAT 或 Host-Only 网段。入门可以按 Metasploitable2、Kioptrix、WebDeveloper 的顺序练。</p>
+<p>7、明确合法练习边界。上面三种环境都在本机或私有局域网内，这是动手测试的前提。《网络安全法》第二十七条明确禁止非法侵入他人网络和干扰网络正常功能，未经授权对学校域名或外部站点做目录爆破和端口扫描同样越界。合法练习渠道只限于自建靶场、有授权的 CTF 赛题、SRC 明确范围内的资产以及自己购买的测试主机。</p>
+<h2 id="实验小结">实验小结<a class="h-anchor" href="#实验小结" aria-label="复制这一节的链接" data-anchor="实验小结"></a></h2>
+<p>刚开始练渗透时，花在配环境上的时间往往比练漏洞本身多。把 Docker、phpStudy 和 VMware 这三套环境都配顺后，练单点漏洞起容器或 phpStudy，练完整攻防链起虚拟机，互相不打架。</p>
+<p>把建库步骤、端口排查和网卡模式这些踩过的坑记下来，以后重装系统或换机器时照着走一遍就能恢复环境，省得反复查资料。</p>
 </div>
-      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#docker" data-t="docker">Docker</a></li><li class="lv2"><a href="#phpstudy" data-t="phpstudy">phpstudy</a></li><li class="lv2"><a href="#vulnhub" data-t="vulnhub">VulnHub</a></li><li class="lv2"><a href="#在哪练" data-t="在哪练">在哪练</a></li><li class="lv2"><a href="#搭好之后" data-t="搭好之后">搭好之后</a></li></ul></aside>
+      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#实施细节" data-t="实施细节">实施细节</a></li><li class="lv2"><a href="#实验小结" data-t="实验小结">实验小结</a></li></ul></aside>
     </div>
   </article>
 

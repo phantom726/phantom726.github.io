@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>等保 2.0 到底在要求什么 | PHANTOM 怪盗日志</title>
-<meta name="description" content="等保不是一张设备清单，是一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。这篇把定级、标准、架构、落地这条线捋直。">
+<meta name="description" content="把 GB/T 22239-2019 和《网络安全法》对着看了一遍，按定级、国标、架构、落地和常见误区的顺序把等保 2.0 捋清楚。">
 <meta name="author" content="Phantom">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="PHANTOM 怪盗日志">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="等保 2.0 到底在要求什么 | PHANTOM 怪盗日志">
-<meta property="og:description" content="等保不是一张设备清单，是一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。这篇把定级、标准、架构、落地这条线捋直。">
+<meta property="og:description" content="把 GB/T 22239-2019 和《网络安全法》对着看了一遍，按定级、国标、架构、落地和常见误区的顺序把等保 2.0 捋清楚。">
 <meta property="og:url" content="https://phantom726.github.io/posts/2026-09-27-mlps-2.html">
 <meta property="og:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="PHANTOM 怪盗日志">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="等保 2.0 到底在要求什么 | PHANTOM 怪盗日志">
-<meta name="twitter:description" content="等保不是一张设备清单，是一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。这篇把定级、标准、架构、落地这条线捋直。">
+<meta name="twitter:description" content="把 GB/T 22239-2019 和《网络安全法》对着看了一遍，按定级、国标、架构、落地和常见误区的顺序把等保 2.0 捋清楚。">
 <meta name="twitter:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="article:published_time" content="2026-09-27T00:00:00+08:00">
-<meta property="article:modified_time" content="2026-11-30T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-05T00:00:00+08:00">
 <meta property="article:section" content="等保合规">
 <meta property="article:tag" content="等保">
 <meta property="article:tag" content="等级保护">
@@ -81,10 +81,10 @@
       "@id": "https://phantom726.github.io/posts/2026-09-27-mlps-2.html#post",
       "headline": "等保 2.0 到底在要求什么",
       "name": "等保 2.0 到底在要求什么",
-      "description": "等保不是一张设备清单，是一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。这篇把定级、标准、架构、落地这条线捋直。",
+      "description": "把 GB/T 22239-2019 和《网络安全法》对着看了一遍，按定级、国标、架构、落地和常见误区的顺序把等保 2.0 捋清楚。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-09-27",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-05",
       "url": "https://phantom726.github.io/posts/2026-09-27-mlps-2.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -101,8 +101,8 @@
       },
       "articleSection": "等保合规",
       "keywords": "等保, 等级保护, 合规, 网络安全法",
-      "wordCount": 2055,
-      "timeRequired": "PT6M",
+      "wordCount": 1895,
+      "timeRequired": "PT5M",
       "image": "https://phantom726.github.io/assets/img/og.png"
     },
     {
@@ -178,121 +178,26 @@
         <h1 class="post-title">等保 2.0 到底在要求什么</h1>
         <div class="post-meta">
           <time datetime="2026-09-27">DATE&nbsp;<b>2026-09-27</b></time>
-          <span>UPDATED&nbsp;<b>2026-11-30</b></span>
-          <span>2055 字 · 约 6 分钟读完</span>
+          <span>UPDATED&nbsp;<b>2026-12-05</b></span>
+          <span>1895 字 · 约 5 分钟读完</span>
           <span>FILE&nbsp;<b>2026-09-27-mlps-2.md</b></span>
         </div>
       </div>
     </header>
 
     <div class="wrap post-body">
-      <div class="prose"><p>课程作业让写等保 2.0。网上说法互相打架，连《网络安全法》的条号都有人写错（是第二十一条，不是第二十三条），索性回去把 GB/T 22239-2019 和法条自己看了一遍。</p>
-<h2 id="一它是一条法律义务">一、它是一条法律义务<a class="h-anchor" href="#一它是一条法律义务" aria-label="复制这一节的链接" data-anchor="一它是一条法律义务"></a></h2>
-<p>等级保护的逻辑很朴素：系统重要程度不一样，被破坏后的危害不一样，保护力度就该分级。</p>
-<div class="table-wrap"><table><thead><tr>
-<th>时间</th>
-<th>发生了什么</th>
-</tr>
-</thead><tbody><tr>
-<td>1994</td>
-<td>《计算机信息系统安全保护条例》提出&quot;安全等级保护&quot;</td>
-</tr>
-<tr>
-<td>2007 / 2008</td>
-<td>等保 1.0 系列标准出台</td>
-</tr>
-<tr>
-<td>2017-06-01</td>
-<td>《网络安全法》施行，第二十一条写明实行等级保护制度</td>
-</tr>
-<tr>
-<td>2019-05-13</td>
-<td>GB/T 22239-2019 发布，12-01 实施</td>
-</tr>
-<tr>
-<td>2026-01-01</td>
-<td>修改后的《网络安全法》施行</td>
-</tr>
-</tbody></table></div>
-<p>性质在 2017 年变了。1.0 时代做不做是意识和预算问题，从《网络安全法》施行开始，它成了法定义务。</p>
-<p>第二十一条第三项还留了个硬指标：网络日志留存不少于六个月。等保三级要求的&quot;集中审计、日志留存 6 个月&quot;，源头就在这句法条上。</p>
-<h2 id="二五个等级">二、五个等级<a class="h-anchor" href="#二五个等级" aria-label="复制这一节的链接" data-anchor="二五个等级"></a></h2>
-<div class="table-wrap"><table><thead><tr>
-<th>等级</th>
-<th>名称</th>
-<th>大致对象</th>
-<th>测评周期</th>
-</tr>
-</thead><tbody><tr>
-<td>一级</td>
-<td>自主保护级</td>
-<td>小型内部系统</td>
-<td>无强制要求</td>
-</tr>
-<tr>
-<td>二级</td>
-<td>指导保护级</td>
-<td>OA、邮件、门户等非核心系统</td>
-<td>建议每 2 年</td>
-</tr>
-<tr>
-<td>三级</td>
-<td>监督保护级</td>
-<td>金融、能源、交通、医疗、政务、教育</td>
-<td>每年至少一次</td>
-</tr>
-<tr>
-<td>四级</td>
-<td>强制保护级</td>
-<td>关键信息基础设施</td>
-<td>每年一次</td>
-</tr>
-<tr>
-<td>五级</td>
-<td>专控保护级</td>
-<td>国家秘密等极端领域</td>
-<td>专门规范</td>
-</tr>
-</tbody></table></div>
-<p>实际项目几乎都是二级和三级。三级是分水岭：从这级起，安全管理中心、双因素认证、异地备份、集中审计变成必须项。</p>
-<p>定级依据 GB/T 22240，看两个维度交叉：受侵害客体（公民法人权益 → 社会秩序与公共利益 → 国家安全）× 侵害程度（一般 → 严重 → 特别严重）。业务信息安全和系统服务安全算出来不一样时，就高不就低。</p>
-<p>有个坑要单独说：定级对象要按业务系统拆开，不能整个机房算一个。官网、OA、业务系统、小程序后端各算各的，等级可以完全不同。对象划错，后面全白做。</p>
-<p>流程是五步：确定对象 → 初步定级 → 专家评审 → 主管部门审核 → 公安备案。二级及以上要在等级确定后 10 个工作日内备案。</p>
-<h2 id="三五本国标">三、五本国标<a class="h-anchor" href="#三五本国标" aria-label="复制这一节的链接" data-anchor="三五本国标"></a></h2>
-<div class="table-wrap"><table><thead><tr>
-<th>标准号</th>
-<th>名称</th>
-<th>回答什么</th>
-</tr>
-</thead><tbody><tr>
-<td>GB/T 22239-2019</td>
-<td>基本要求</td>
-<td>应该做到什么</td>
-</tr>
-<tr>
-<td>GB/T 25070-2019</td>
-<td>安全设计技术要求</td>
-<td>怎么设计实现</td>
-</tr>
-<tr>
-<td>GB/T 28448-2019</td>
-<td>测评要求</td>
-<td>怎么检查验证</td>
-</tr>
-<tr>
-<td>GB/T 28449-2019</td>
-<td>测评过程指南</td>
-<td>测评怎么组织</td>
-</tr>
-<tr>
-<td>GB/T 22240</td>
-<td>定级指南</td>
-<td>等级怎么定</td>
-</tr>
-</tbody></table></div>
-<p>建设阶段看 22239 和 25070，测评阶段看 28448 和 28449，是个闭环。</p>
-<h2 id="四一个中心三重防护">四、一个中心、三重防护<a class="h-anchor" href="#四一个中心三重防护" aria-label="复制这一节的链接" data-anchor="四一个中心三重防护"></a></h2>
-<p>这是 2.0 最值得琢磨的设计。1.0 的要求是按物理、网络、主机、应用、数据平铺的，读起来像一堆散装控制点；2.0 把它们重新组织成分层的体系。</p>
+      <div class="prose"><p>实验目的：结合国家标准 GB/T 22239-2019 和《网络安全法》，理清网络安全等级保护 2.0 的定级规则、防护框架和落地流程。</p>
+<p>系统环境：国家标准文本（GB/T 22239-2019、GB/T 22240 等）及《中华人民共和国网络安全法》修订文本</p>
+<p>实验工具：标准原文与法规条文对照整理</p>
+<h2 id="实施细节">实施细节<a class="h-anchor" href="#实施细节" aria-label="复制这一节的链接" data-anchor="实施细节"></a></h2>
+<p>1、先明确等保的法律定位。1994 年《计算机信息系统安全保护条例》首次提出安全等级保护，2007 到 2008 年出台等保 1.0 系列标准。2017 年 6 月 1 日《网络安全法》施行，第二十一条明确实行网络安全等级保护制度，等保从此变成法定义务。2019 年 5 月 13 日 GB/T 22239-2019 发布，同年 12 月 1 日正式实施。</p>
+<p>分析：第二十一条第三项直接写了网络日志留存不少于六个月。三级测评里要求的集中审计和六个月日志留存，法律出处就在这里。网上不少笔记把条号记成第二十三条，以法条原文为准是第二十一条。</p>
+<p>2、理清五个保护等级。一级是自主保护级，面向小型内部系统，无强制测评周期。二级是指导保护级，常见于 OA、邮件和门户等非核心系统，建议每两年测评一次。三级是监督保护级，覆盖金融、能源、交通、医疗、政务、教育等核心业务，要求每年至少测评一次。四级是强制保护级，面向关键信息基础设施，每年测评一次。五级是专控保护级，用于涉及国家秘密等专门领域。</p>
+<p>分析：实际项目集中在二级和三级，三级是明显分水岭，安全管理中心、双因素认证、异地备份和集中审计从三级起变成必选项。</p>
+<p>3、看定级怎么算。依据 GB/T 22240，把受侵害客体（公民法人权益、社会秩序与公共利益、国家安全）和侵害程度（一般、严重、特别严重）两个维度交叉判定。业务信息安全和系统服务安全分别定级，结果不同时就高不就低。</p>
+<p>分析：定级对象要按业务系统拆分，官网、OA、核心业务和小程序后端各算各的，不能把整个机房笼统算成一个对象。对象划错，后面的备案和整改都会返工。</p>
+<p>4、记住五本配套国标各自管什么。GB/T 22239-2019《基本要求》写明应该做到什么，GB/T 25070-2019《安全设计技术要求》写明怎么设计实现，GB/T 28448-2019《测评要求》写明怎么检查验证，GB/T 28449-2019《测评过程指南》写明测评怎么组织，GB/T 22240《定级指南》写明等级怎么定。建设整改阶段对照 22239 和 25070，测评阶段对照 28448 和 28449。</p>
+<p>5、拆解核心架构「一个中心、三重防护」。等保 1.0 把控制点平铺在物理、网络、主机、应用、数据五个层面，等保 2.0 改成纵深分层结构。</p>
 <div class="code" data-lang="TEXT" data-lines="5">
 <div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">5 行</span></div>
 <pre><code class="hljs language-text">              安全管理中心（一个中心）
@@ -300,148 +205,19 @@
                      │
      ┌───────────────┼───────────────┬───────────────┐
   安全物理环境   安全通信网络    安全区域边界    安全计算环境</code></pre></div>
-<p>一个中心指安全管理中心，管集中管控和统一监测，把散在各设备上的审计数据汇到一处。1.0 里四处分散的日志，2.0 必须能集中分析。</p>
-<div class="table-wrap"><table><thead><tr>
-<th>层面</th>
-<th>主要控制点</th>
-</tr>
-</thead><tbody><tr>
-<td>安全通信网络</td>
-<td>网络架构冗余、通信传输完整性与保密性、可信验证</td>
-</tr>
-<tr>
-<td>安全区域边界</td>
-<td>边界防护、访问控制（默认拒绝）、入侵防范、恶意代码防范、安全审计</td>
-</tr>
-<tr>
-<td>安全计算环境</td>
-<td>身份鉴别、访问控制、安全审计、入侵防范、数据完整性/保密性/备份恢复、剩余信息保护、个人信息保护</td>
-</tr>
-</tbody></table></div>
-<p>技术之外还有五类管理要求：安全管理制度、机构、人员、建设管理、运维管理。</p>
-<h2 id="五五个扩展要求">五、五个扩展要求<a class="h-anchor" href="#五五个扩展要求" aria-label="复制这一节的链接" data-anchor="五五个扩展要求"></a></h2>
-<p>2.0 把要求拆成通用要求和扩展要求两层。通用要求不管什么系统都得满足，扩展要求用到哪个补哪个。</p>
-<div class="table-wrap"><table><thead><tr>
-<th>扩展</th>
-<th>什么时候适用</th>
-<th>关注什么</th>
-</tr>
-</thead><tbody><tr>
-<td>云计算</td>
-<td>部署在云上或提供云服务</td>
-<td>基础设施位置、虚拟化安全、镜像快照保护</td>
-</tr>
-<tr>
-<td>移动互联</td>
-<td>有 APP 或小程序走移动网络</td>
-<td>无线接入点、终端管控、应用管控</td>
-</tr>
-<tr>
-<td>物联网</td>
-<td>有传感器、RFID、摄像头</td>
-<td>感知节点物理保护、网关安全、数据融合</td>
-</tr>
-<tr>
-<td>工控</td>
-<td>有 SCADA、DCS、PLC</td>
-<td>工业网络隔离、控制设备安全</td>
-</tr>
-<tr>
-<td>大数据</td>
-<td>涉及海量数据处理</td>
-<td>采集、存储、处理、交换各环节</td>
-</tr>
-</tbody></table></div>
-<p>判定原则是&quot;主要技术特征&quot;，一个系统可以同时命中好几条。云上还有责任共担：IaaS 服务商管基础设施、租户管系统以上，但定级备案和测评的责任始终在租户身上。</p>
-<h2 id="六落地五个动作">六、落地五个动作<a class="h-anchor" href="#六落地五个动作" aria-label="复制这一节的链接" data-anchor="六落地五个动作"></a></h2>
-<div class="code" data-lang="TEXT" data-lines="1">
-<div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
-<pre><code class="hljs language-text">定级 → 备案 → 建设整改 → 等级测评 → 监督检查</code></pre></div>
-<div class="table-wrap"><table><thead><tr>
-<th>步骤</th>
-<th>关键点</th>
-</tr>
-</thead><tbody><tr>
-<td>定级</td>
-<td>二级及以上必须专家评审</td>
-</tr>
-<tr>
-<td>备案</td>
-<td>等级确定后 10 个工作日内，县级以上公安网安部门</td>
-</tr>
-<tr>
-<td>建设整改</td>
-<td>对照 22239、25070 逐项改，通常投入最大</td>
-</tr>
-<tr>
-<td>等级测评</td>
-<td>第三方机构，三级每年一次，二级建议两年一次</td>
-</tr>
-<tr>
-<td>监督检查</td>
-<td>公安机关检查，发现问题下整改通知书</td>
-</tr>
-</tbody></table></div>
-<p>测评结论改成了优、良、中、差四档，业界通行口径叫&quot;双 70&quot;：综合得分不低于 70，每个安全层面的得分率也不低于 70。</p>
-<p>三级通用要求大约 211 项，二级大约 135 项。1.0 时代三级反而更多（约 290 项），2.0 做了精简整合，但合规难度上升了，因为评判从&quot;有没有&quot;变成&quot;用没用、管不管用&quot;。</p>
-<h2 id="七10-和-20-的区别">七、1.0 和 2.0 的区别<a class="h-anchor" href="#七10-和-20-的区别" aria-label="复制这一节的链接" data-anchor="七10-和-20-的区别"></a></h2>
-<div class="table-wrap"><table><thead><tr>
-<th>维度</th>
-<th>1.0</th>
-<th>2.0</th>
-</tr>
-</thead><tbody><tr>
-<td>名称</td>
-<td>信息系统安全等级保护</td>
-<td>网络安全等级保护</td>
-</tr>
-<tr>
-<td>法律地位</td>
-<td>行政法规和标准</td>
-<td>网络安全法第二十一条</td>
-</tr>
-<tr>
-<td>保护对象</td>
-<td>传统信息系统</td>
-<td>加云、移动、物联网、工控、大数据</td>
-</tr>
-<tr>
-<td>要求结构</td>
-<td>单一基本要求</td>
-<td>通用 + 扩展</td>
-</tr>
-<tr>
-<td>架构思路</td>
-<td>五类控制点罗列</td>
-<td>一个中心、三重防护</td>
-</tr>
-<tr>
-<td>防御理念</td>
-<td>被动、静态</td>
-<td>主动、动态、纵深</td>
-</tr>
-<tr>
-<td>测评结论</td>
-<td>符合/基本符合/不符合</td>
-<td>优/良/中/差</td>
-</tr>
-</tbody></table></div>
-<p>一句话：1.0 解决&quot;有没有&quot;，2.0 解决&quot;行不行&quot;。</p>
-<h2 id="八几个容易看错的地方">八、几个容易看错的地方<a class="h-anchor" href="#八几个容易看错的地方" aria-label="复制这一节的链接" data-anchor="八几个容易看错的地方"></a></h2>
-<p>设备不等于合规。很多人把等保想成买清单：防火墙、IDS、WAF、堡垒机、日志审计买齐就过。真正卡整改的往往是另一类问题——边界策略是不是默认拒绝、日志能不能关联到具体账号、应急预案演练过没有、外包人员怎么管。</p>
-<p>定级定低是风险最大的操作。&quot;怕麻烦，能定二级就定二级&quot;这个心态很常见，但定级是客观判断不是议价项。实际该三级却按二级做，出事之后安全上兜不住，法律上还会被认定没如实履行义务。</p>
-<p>等保不是一次性的。测评报告里的问题要整改、整改完要复测、复测之后还有下一年。实战里暴露的问题很少是&quot;某个设备没买&quot;，几乎都是&quot;策略长期没人看、日志长期没人分析&quot;。</p>
-<p>处罚已经不是同一个量级。修改后的《网络安全法》按危害后果分级：一般运营者造成大量数据泄露最高可罚 50 万，关键信息基础设施运营者最高 1000 万、直接责任人最高 100 万。</p>
-<h2 id="参考资料">参考资料<a class="h-anchor" href="#参考资料" aria-label="复制这一节的链接" data-anchor="参考资料"></a></h2>
-<ol>
-<li>GB/T 22239-2019、GB/T 25070-2019、GB/T 28448-2019、GB/T 28449-2019、GB/T 22240</li>
-<li>《中华人民共和国网络安全法》（2016 年通过，2025 年修改，2026-01-01 施行）</li>
-<li>《关键信息基础设施安全保护条例》（2021 年）</li>
-<li>《信息安全等级保护管理办法》（公通字〔2007〕43 号）</li>
-</ol>
-<p>条号、项数和处罚额度以官方发布文本为准。有出入欢迎提 issue。</p>
+<p>分析：一个中心指安全管理中心，负责集中管控和审计汇聚，把分散在各设备上的日志集中分析。三重防护指安全通信网络（冗余、传输完整性与保密性、可信验证）、安全区域边界（边界防护、默认拒绝的访问控制、入侵防范、恶意代码防范、安全审计）和安全计算环境（身份鉴别、访问控制、安全审计、数据保护与备份恢复、个人信息保护）。技术之外还有五类管理要求，分别是制度、机构、人员、建设管理和运维管理。</p>
+<p>6、区分通用要求和五个扩展要求。通用要求所有系统都要满足，扩展要求按技术特征叠加，包括云计算（虚拟化安全、镜像快照保护）、移动互联（无线接入、终端与应用管控）、物联网（感知节点物理保护、网关安全）、工控（工业网络隔离、控制设备安全）和大数据（采集、存储、处理、交换全流程）。</p>
+<p>分析：上云后存在责任共担，IaaS 服务商负责底层基础设施，租户负责系统及以上层面，但定级、备案和测评的合规主体始终是租户。</p>
+<p>7、走完落地五个动作：定级、备案、建设整改、等级测评、监督检查。二级及以上定级必须经过专家评审，等级确定后 10 个工作日内到县级以上公安网安部门备案，随后对照 22239 和 25070 整改，再由第三方测评机构出报告，最后接受公安机关监督检查。</p>
+<p>分析：2.0 的测评结论分为优、良、中、差四档，行业通行口径叫「双 70」，即综合得分不低于 70 分，且每个安全层面得分率也不低于 70%。GB/T 22239-2019 的通用要求三级约 211 项、二级约 135 项，比 1.0 三级约 290 项做了精简整合，但检查重点从有没有设备变成了策略有没有生效。</p>
+<p>8、核对 1.0 到 2.0 的主要变化。名称从信息系统安全等级保护改为网络安全等级保护，保护对象扩展到云、移动、物联网、工控和大数据，要求结构改为通用加扩展，防护思路从静态罗列转向主动纵深防御，结论从符合与否改为四档评分。</p>
+<p>9、复核常见误区和最新法律责任。第一，买齐防火墙、WAF、堡垒机和日志审计不等于过等保，真正卡整改的常是默认拒绝策略没配、日志关联不到具体账号、应急预案没演练。第二，故意把该定三级的系统压成二级风险很大，出事后既兜不住风险也会被认定未如实履责。第三，2025 年 10 月修改通过、2026 年 1 月 1 日施行的《网络安全法》（新第六十一条）大幅提高了处罚上限：一般网络运营者拒不改正或造成危害后果处 5 万至 50 万元罚款；造成大量数据泄露等严重危害后果处 50 万至 200 万元罚款；造成关键信息基础设施丧失主要功能等特别严重危害后果处 200 万至 1000 万元罚款，直接责任人最高可罚 100 万元。</p>
+<p>参考标准与法规：GB/T 22239-2019、GB/T 25070-2019、GB/T 28448-2019、GB/T 28449-2019、GB/T 22240，《中华人民共和国网络安全法》（2025 年修改，2026-01-01 施行），《关键信息基础设施安全保护条例》（2021 年），《信息安全等级保护管理办法》（公通字〔2007〕43 号）。</p>
+<h2 id="实验小结">实验小结<a class="h-anchor" href="#实验小结" aria-label="复制这一节的链接" data-anchor="实验小结"></a></h2>
+<p>把标准和法条通读一遍后，等保 2.0 的主线其实很清楚，它就是一套要求运营者拿出证据的机制，从定级、架构设计到日志留存和测评复测，每一步都要有可核查的记录。</p>
+<p>平时做渗透测试看的是攻击面，回头看等保发现很多要求正好对应真实攻防里的薄弱点，比如日志集中留存、默认拒绝策略和最小权限。把攻防两头对照着看，条文记起来轻松很多。</p>
 </div>
-      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#一它是一条法律义务" data-t="一它是一条法律义务">一、它是一条法律义务</a></li><li class="lv2"><a href="#二五个等级" data-t="二五个等级">二、五个等级</a></li><li class="lv2"><a href="#三五本国标" data-t="三五本国标">三、五本国标</a></li><li class="lv2"><a href="#四一个中心三重防护" data-t="四一个中心三重防护">四、一个中心、三重防护</a></li><li class="lv2"><a href="#五五个扩展要求" data-t="五五个扩展要求">五、五个扩展要求</a></li><li class="lv2"><a href="#六落地五个动作" data-t="六落地五个动作">六、落地五个动作</a></li><li class="lv2"><a href="#七10-和-20-的区别" data-t="七10-和-20-的区别">七、1.0 和 2.0 的区别</a></li><li class="lv2"><a href="#八几个容易看错的地方" data-t="八几个容易看错的地方">八、几个容易看错的地方</a></li><li class="lv2"><a href="#参考资料" data-t="参考资料">参考资料</a></li></ul></aside>
+      <aside class="toc" id="toc" aria-label="文章目录"><div class="toc__bar"><span>CONTENTS</span><i id="tocPct">0%</i></div><div class="toc__track"><div class="toc__fill" id="tocFill"></div></div><ul class="toc__list"><li class="lv2"><a href="#实施细节" data-t="实施细节">实施细节</a></li><li class="lv2"><a href="#实验小结" data-t="实验小结">实验小结</a></li></ul></aside>
     </div>
   </article>
 

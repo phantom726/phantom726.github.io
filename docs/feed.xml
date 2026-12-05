@@ -5,20 +5,20 @@
   <link>https://phantom726.github.io/</link>
   <description>CTF / 渗透测试 / 靶场搭建 / 逆向 技术笔记</description>
   <language>zh-CN</language>
-  <lastBuildDate>Wed, 02 Dec 2026 15:12:43 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 07:16:38 GMT</lastBuildDate>
   <atom:link href="https://phantom726.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍</title>
       <link>https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-12-01-kali-74-mysql-attack.html</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>Metasploit</category>
       <category>MySQL</category>
       <category>弱口令</category>
       <category>Metasploitable2</category>
-      <description>课本第 7 章 7.4 讲的是使用 Metasploit 对应用程序的攻击。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。</description>
+      <description>课本第 7 章 7.4 讲使用 Metasploit 对应用服务的测试路径。我在 Metasploitable2 的 MySQL 3306 上用协议等价的 Python 脚本完整走了一遍：读握手版本、验证空口令、查 mysql.user 并核对业务库暴露面。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -26,7 +26,7 @@
       <link>https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>vsftpd</category>
       <category>后门</category>
@@ -40,13 +40,13 @@
       <link>https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-28-zoomeye-recon.html</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>ZoomEye</category>
       <category>信息收集</category>
       <category>子域名</category>
       <category>空间测绘</category>
-      <description>空间测绘的价值不是直接找漏洞，是让你知道这个单位在公网上到底摆了多少东西。这篇用 ZoomEye 查 WordPress，再用一个被动 DNS 接口把学校的子域名捞了一遍。</description>
+      <description>空间测绘用来盘点目标在公网上的资产分布。这篇用 ZoomEye 查 WordPress 暴露情况，再用被动 DNS 接口把公开子域名做一次归类统计。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -54,7 +54,7 @@
       <link>https://phantom726.github.io/posts/2026-11-27-curl-basics.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-27-curl-basics.html</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>curl</category>
       <category>HTTP</category>
@@ -67,7 +67,7 @@
       <link>https://phantom726.github.io/posts/2026-11-26-webshell-antsword.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-26-webshell-antsword.html</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>一句话木马</category>
       <category>蚁剑</category>
@@ -81,7 +81,7 @@
       <link>https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-11-25-pikachu-walkthrough.html</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-12-02T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>渗透测试</category>
       <category>皮卡丘</category>
       <category>Web安全</category>
@@ -96,13 +96,13 @@
       <link>https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-10-19-qq-traffic-analysis.html</guid>
       <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-11-30T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>网络协议</category>
       <category>Wireshark</category>
       <category>QQ</category>
       <category>TLS</category>
       <category>流量分析</category>
-      <description>抓 QQ 的流量回答三个问题：走 TCP 还是 UDP、内容是明文还是加密、传的文件能不能还原。答完发现三个问题其实是同一个问题。</description>
+      <description>用 Wireshark 抓取自己 QQ 通信流量，依次验证传输层走 TCP 还是 UDP、聊天内容是否加密、传输的文件能否从流量里还原。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -110,13 +110,13 @@
       <link>https://phantom726.github.io/posts/2026-09-27-mlps-2.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-09-27-mlps-2.html</guid>
       <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
-      <atom:updated>2026-11-30T00:00:00.000Z</atom:updated>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>等保合规</category>
       <category>等保</category>
       <category>等级保护</category>
       <category>合规</category>
       <category>网络安全法</category>
-      <description>等保不是一张设备清单，是一套举证机制：每一步都在要求你拿出证据，证明自己确实做到了。这篇把定级、标准、架构、落地这条线捋直。</description>
+      <description>把 GB/T 22239-2019 和《网络安全法》对着看了一遍，按定级、国标、架构、落地和常见误区的顺序把等保 2.0 捋清楚。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
@@ -185,11 +185,12 @@
       <link>https://phantom726.github.io/posts/2026-06-01-lab-setup.html</link>
       <guid isPermaLink="true">https://phantom726.github.io/posts/2026-06-01-lab-setup.html</guid>
       <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
+      <atom:updated>2026-12-05T00:00:00.000Z</atom:updated>
       <category>靶场搭建</category>
       <category>靶场</category>
       <category>Docker</category>
       <category>环境搭建</category>
-      <description>想练手的时候，卡住你的往往不是 payload 写不对，是靶场根本跑不起来。Docker、phpstudy、虚拟机这三条路我都折腾过，坑记在下面。</description>
+      <description>搭本地渗透测试靶场常见有 Docker、phpStudy 和虚拟机三条路，把各自部署步骤、常见报错和合法练习边界记成一份操作清单。</description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
 </channel></rss>

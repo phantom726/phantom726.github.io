@@ -1,32 +1,31 @@
 ---
 title: 课本 7.4：用 Metasploit 打应用服务，我在 Metasploitable2 上重走了一遍
 date: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-05
 category: 渗透测试
 tags: [Metasploit, MySQL, 弱口令, Metasploitable2]
-excerpt: 课本第 7 章 7.4 讲的是使用 Metasploit 对应用程序的攻击。手头没有 Kali，我就在 Metasploitable2 的 MySQL 上把同一条攻击路径走了一遍：先验空口令，再拖 mysql.user，最后拿到业务库。
+excerpt: 课本第 7 章 7.4 讲使用 Metasploit 对应用服务的测试路径。我在 Metasploitable2 的 MySQL 3306 上用协议等价的 Python 脚本完整走了一遍：读握手版本、验证空口令、查 mysql.user 并核对业务库暴露面。
 ---
 
 实验目的：复现课本 P170 7.4「使用 Metasploit 对应用程序的攻击」所讲的攻击路径。
 
 系统环境：Windows 物理机 + VMware；Metasploitable2 靶机 192.168.110.129，MySQL 5.0.51 默认监听 3306
 
-实验工具：Metasploit（课本路线，本机未装）、Python 3 + pymysql（等价复现）
+实验工具：Metasploit（课本模块对照）、Python 3 + pymysql（同协议等价复现）
 
 ## 实施细节
 
+1、先看课本 7.4 的核心逻辑。第 7 章讲渗透测试执行，7.4 聚焦数据库、Web 这类应用层服务。和找操作系统内核漏洞不同，应用服务测试往往从端口暴露、弱口令和高权限账号切入。
 
-1、先看课本那一节讲什么。第 7 章是渗透攻击，7.4 是使用 Metasploit 对应用程序的攻击，对应数据库、Web 这类应用层服务，不是打操作系统。
+2、明确本次复现思路。本机实验环境没有装 Kali 和 Metasploit，这里按协议等价的方法复现：Metasploit 的 mysql_login 和 mysql_hashdump 底层都是建立 TCP 连接、解析 MySQL 握手包、尝试认证并查询系统表，直接用 Python 的 pymysql 走同一套协议交互，每一步请求和返回反而更透明。
 
-2、本机没有 Kali，msf 也没装，所以没照着敲 msfconsole。但这一节要讲的东西和工具无关：服务暴露、账号是空的、权限给到顶。下面用靶机的 MySQL 把这条路径完整走一遍。
-
-3、先看靶机。3306 对全网监听，root 账号空口令，这三件事凑在一起就是课本那节的标准靶子。
+3、先看靶机状态。本地 Metasploitable2（192.168.110.129）的 3306 端口对全网监听，且 root 账号为空口令，正好对应课本这一节的典型场景。
 
 ```text
 3306/tcp  open  mysql  MySQL 5.0.51a-3ubuntu5
 ```
 
-4、连上去第一件事是读握手包，服务端会主动报版本。
+4、在 Windows 物理机 PowerShell 里读取 MySQL 握手包，确认服务端主动返回版本号。
 
 ```python
 import socket
@@ -35,13 +34,15 @@ s.connect(('192.168.110.129', 3306))
 print(s.recv(64)[4:24])
 ```
 
+![](../assets/img/lab/mysql-74-demo.png)
+
 输出：
 
 ```text
-b'5.0.51a-3ubuntu'
+b'\n5.0.51a-3ubuntu5\x00\x08\x00'
 ```
 
-分析：版本号直接写在握手包里，和 FTP 的 banner 一个道理。
+分析：MySQL 建立连接后的初始握手包会直接带出精确版本字符串，和 FTP banner 暴露版本是同一个原理。
 
 5、课本用的两个模块，一个验账号，一个拖哈希。写在这里备查。
 

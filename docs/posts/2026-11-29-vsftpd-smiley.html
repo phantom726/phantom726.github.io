@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="FTP 用户名里带一个笑脸就能拿到 root，听起来像段子，但这是 2011 年真实发生过的事。Metasploitable2 里正好留着这个版本，我把检测脚本和拿 shell 的过程跑了一遍。">
 <meta name="twitter:image" content="https://phantom726.github.io/assets/img/og.png">
 <meta property="article:published_time" content="2026-11-29T00:00:00+08:00">
-<meta property="article:modified_time" content="2026-12-02T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-05T00:00:00+08:00">
 <meta property="article:section" content="渗透测试">
 <meta property="article:tag" content="vsftpd">
 <meta property="article:tag" content="后门">
@@ -84,7 +84,7 @@
       "description": "FTP 用户名里带一个笑脸就能拿到 root，听起来像段子，但这是 2011 年真实发生过的事。Metasploitable2 里正好留着这个版本，我把检测脚本和拿 shell 的过程跑了一遍。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-05",
       "url": "https://phantom726.github.io/posts/2026-11-29-vsftpd-smiley.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -101,7 +101,7 @@
       },
       "articleSection": "渗透测试",
       "keywords": "vsftpd, 后门, CVE-2011-2523, Metasploitable2",
-      "wordCount": 720,
+      "wordCount": 793,
       "timeRequired": "PT2M",
       "image": "https://phantom726.github.io/assets/img/og.png"
     },
@@ -178,8 +178,8 @@
         <h1 class="post-title">笑脸漏洞：vsftpd 2.3.4 里那个真的后门</h1>
         <div class="post-meta">
           <time datetime="2026-11-29">DATE&nbsp;<b>2026-11-29</b></time>
-          <span>UPDATED&nbsp;<b>2026-12-02</b></span>
-          <span>720 字 · 约 2 分钟读完</span>
+          <span>UPDATED&nbsp;<b>2026-12-05</b></span>
+          <span>793 字 · 约 2 分钟读完</span>
           <span>FILE&nbsp;<b>2026-11-29-vsftpd-smiley.md</b></span>
         </div>
       </div>
@@ -191,11 +191,12 @@
 <p>实验工具：Python 3（socket）、Metasploitable2</p>
 <h2 id="实施细节">实施细节<a class="h-anchor" href="#实施细节" aria-label="复制这一节的链接" data-anchor="实施细节"></a></h2>
 <p>1、先说背景。2011 年 vsftpd 2.3.4 的源码包被人替换过，里面塞了一段代码，判断用户名或口令里有没有 :) ，有就在 6200 端口 exec 一个 shell。</p>
-<p>2、先看 banner，确认版本。</p>
+<p>2、先看服务 banner，确认靶机版本。banner 是服务端建立连接后主动发回的欢迎字符串，常包含软件名和版本号。在 Windows 物理机 PowerShell 里连接本地靶机 <code>192.168.110.129</code> 的 21 端口读取回显。</p>
+<p><img src="../assets/img/lab/vsftpd-banner.png" alt=""></p>
 <div class="code" data-lang="TEXT" data-lines="1">
 <div class="code__bar"><span class="code__lang">TEXT</span><span class="code__lines">1 行</span></div>
 <pre><code class="hljs language-text">220 (vsFTPd 2.3.4)</code></pre></div>
-<p>分析：版本号直接写在 banner 上。这种服务主动报版本的习惯，对防守方等于把弱点贴在门口。</p>
+<p>分析：版本号直接写在 banner 上。服务默认暴露精确版本，等于帮攻击者省去了指纹猜测这一步。</p>
 <p>3、写检测脚本。逻辑只有四步：读 banner 认版本、发带笑脸的用户名、等两秒、连 6200。</p>
 <div class="code" data-lang="PYTHON" data-lines="21">
 <div class="code__bar"><span class="code__lang">PYTHON</span><span class="code__lines">21 行</span></div>
@@ -234,8 +235,8 @@ time.sleep(<span class="hljs-number">0.6</span>)
     $ root
     $ Linux metasploitable 2.6.24-16-server #1 SMP Thu Apr 10 13:58:00 UTC 2008 i686 GNU/Linux</code></pre></div>
 <p>5、第一个细节，500 OOPS: priv_sock_get_result 是正常现象。这个报错恰恰说明后门被触发了，父子进程之间那条私有通信管道被 exec 出来的 shell 打断，21 端口的会话就这么废掉，但 6200 已经开好。</p>
-<p>6、第二个细节，不需要任何凭据。用户名随便填，密码随便填，只要带上 :) 。所以它不是弱口令问题，是服务端本身有鬼。</p>
-<p>7、第三个细节，拿到的是 root 不是 ftp 用户。uid=0 说明 vsftpd 是以 root 身份跑的，后门继承了这个身份，一步登顶。</p>
+<p>6、第二个细节，触发不依赖任何有效账号口令。用户名和密码随便填，只要带上 :) 就会进入后门分支，根因在于服务端源码被植入恶意逻辑，和口令策略无关。</p>
+<p>7、第三个细节，拿到的权限是 root。uid=0 说明 vsftpd 进程本身以 root 权限运行，子进程 shell 直接继承了最高权限。</p>
 <p>8、看成因。官方发布的 2.3.4 源码包被第三方下载站替换过，解压出来的源码里多了这么一段，还原后的逻辑是：</p>
 <div class="code" data-lang="C" data-lines="4">
 <div class="code__bar"><span class="code__lang">C</span><span class="code__lines">4 行</span></div>
